@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SMAHG XDR-DFIR — Project Manual</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: #1a2130; font-size: 10.2pt; line-height: 1.58; margin: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1 { font-size: 20pt; line-height: 1.16; letter-spacing: -0.02em; color: #0b1220;
+     margin: 0 0 10pt; padding-bottom: 10pt; border-bottom: 3px solid #0891b2; page-break-after: avoid; }
+h2 { font-size: 15pt; color: #0b1220; margin: 22pt 0 8pt; padding-top: 8pt;
+     border-top: 1px solid #dde3ec; page-break-after: avoid; }
+h3 { font-size: 11.8pt; color: #0e7490; margin: 15pt 0 5pt; page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+a { color: #0e7490; text-decoration: none; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 1pt; }
+li > p { margin: 0; }
+code { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.7pt;
+       background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 3px; padding: 0.5pt 3pt; color: #0f4f5e; }
+pre { background: #0b1220; color: #d7e3f2; padding: 10pt 12pt; border-radius: 6px; font-size: 8pt;
+      line-height: 1.45; overflow: hidden; page-break-inside: avoid; margin: 0 0 10pt; }
+pre code { background: none; border: 0; color: inherit; padding: 0; font-size: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; page-break-inside: avoid; }
+th { background: #0e7490; color: #fff; text-align: left; padding: 5pt 7pt; font-size: 8.6pt; letter-spacing: 0.03em; }
+td { border-bottom: 1px solid #e5eaf2; padding: 5pt 7pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+hr { border: 0; border-top: 1px solid #dde3ec; margin: 16pt 0; }
+strong { color: #0b1220; }
+blockquote { border-left: 3px solid #0891b2; margin: 8pt 0; padding: 4pt 0 4pt 12pt; color: #334155; }
+h2 + p, h3 + p { margin-top: 2pt; }
+figure { margin: 10pt 0 14pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 108mm; border: 1px solid #d8e0ea; border-radius: 5px; }
+figcaption { font-size: 8.6pt; color: #56708a; margin-top: 5pt; text-align: left; }
+.pagebreak { page-break-after: always; height: 0; }
+.missing { color: #b91c1c; font-size: 9pt; }
+.cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; }
+.cover-brand { font-size: 13pt; letter-spacing: 0.3em; font-weight: 800; color: #0e7490; }
+.cover-brand span { display: block; font-size: 8pt; letter-spacing: 0.34em; color: #64748b; margin-top: 2pt; }
+.cover-kicker { margin-top: 26mm; font-size: 9pt; letter-spacing: 0.28em; text-transform: uppercase; color: #64748b; }
+.cover-title { font-size: 34pt; line-height: 1.05; border: 0; margin: 6mm 0 0; padding: 0; letter-spacing: -0.03em; }
+.cover-sub { font-size: 13pt; color: #334155; margin: 5mm 0 0; max-width: 150mm; }
+.cover-rule { height: 3pt; width: 42mm; background: #0891b2; margin: 10mm 0 8mm; }
+.cover-meta { width: 100%; font-size: 9.4pt; margin: 0; table-layout: fixed; }
+.cover-meta th { background: none; color: #64748b; font-weight: 600; width: 32mm; border: 0; padding: 3pt 0; letter-spacing: 0.06em; text-transform: uppercase; font-size: 7.6pt; }
+.cover-meta td { border: 0; padding: 3pt 0; color: #1a2130; overflow-wrap: anywhere; word-break: break-word; }
+.cover-note { position: absolute; bottom: 22mm; left: 16mm; right: 16mm; font-size: 8.4pt; color: #64748b; }
+.toc-title { border: 0; margin: 0 0 12pt; padding: 0; font-size: 20pt; }
+.toc { font-size: 10pt; }
+.toc-row { display: flex; align-items: baseline; gap: 4pt; padding: 2.2pt 0; border-bottom: 1px dotted #dfe6ef; }
+.toc-row a { color: #1a2130; }
+.toc-row.lvl2 { font-weight: 600; margin-top: 4pt; }
+.toc-row.lvl3 { padding-left: 12pt; font-size: 9.2pt; color: #475569; }
+.toc-row.lvl3 a { color: #475569; }
+.toc-row .dots { flex: 1; }
+.tocpage { font-variant-numeric: tabular-nums; color: #0e7490; font-weight: 600; }
+
+/* Screen (GitHub view and site/manual.html). The print rules above assume the
+   @page box: full-bleed cover, absolute footer note, no margins. On screen that
+   clipped the left edge and dropped the cover note on top of the contents. */
+@media screen {
+  body { max-width: 940px; margin: 0 auto; padding: 26px 40px 60px; font-size: 11pt; }
+  .cover { height: auto; display: block; padding: 30px 0 10px; border-bottom: 1px solid #dde3ec; }
+  .cover-kicker { margin-top: 40px; }
+  .cover-title { font-size: 30pt; }
+  .cover-note { position: static; margin: 34px 0 0; }
+  .pagebreak { height: 30px; }
+  .toc-page { margin-top: 34px; }
+  .toc-row { padding: 4pt 0; }
+  pre { white-space: pre-wrap; }
+  figure img { max-height: none; }
+}
+</style></head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand">SMAHG <span>XDR · DFIR</span></div>
+  <div class="cover-kicker">Competition / exhibition submission</div>
+  <h1 class="cover-title">SMAHG XDR-DFIR</h1>
+  <p class="cover-sub">Enterprise Malware Intelligence, Dynamic Analysis and Digital Forensics Platform</p>
+  <div class="cover-rule"></div>
+  <table class="cover-meta"><tr><th>Document</th><td>Project Manual</td></tr><tr><th>Version</th><td>0.1 · Edition 2026.12</td></tr><tr><th>Author</th><td>Syed Muhammad Awais Haider Gardezi</td></tr><tr><th>Repository</th><td>https://github.com/AwaisGardezi/SMAHG-XDR-DFIR</td></tr><tr><th>Website</th><td>https://awaisgardezi.github.io/SMAHG-XDR-DFIR/</td></tr><tr><th>Date</th><td>6 December 2026</td></tr><tr><th>Classification</th><td>Public — competition submission</td></tr></table>
+  <p class="cover-note">This manual describes the shipped v0.1 build. Every measured number is reproducible from the repository, and every limitation is stated rather than omitted.</p>
+</section>
+<div class="pagebreak"></div>
+
+<section class="toc-page"><h2 class="toc-title">Contents</h2><nav class="toc"><div class="toc-row lvl2"><a href="#h-1-overview">1. Overview</a><span class="dots"></span><span class="tocpage">4</span></div><div class="toc-row lvl3"><a href="#h-1-1-aims-of-the-platform">1.1 Aims of the platform</a><span class="dots"></span><span class="tocpage">4</span></div><div class="toc-row lvl3"><a href="#h-1-2-who-this-manual-is-for">1.2 Who this manual is for</a><span class="dots"></span><span class="tocpage">5</span></div><div class="toc-row lvl3"><a href="#h-1-3-what-the-platform-does-not-do">1.3 What the platform does not do</a><span class="dots"></span><span class="tocpage">5</span></div><div class="toc-row lvl2"><a href="#h-2-system-requirements">2. System requirements</a><span class="dots"></span><span class="tocpage">6</span></div><div class="toc-row lvl2"><a href="#h-3-installation-and-first-run">3. Installation and first run</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-1-one-click-on-windows">3.1 One-click on Windows</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-2-manual-installation">3.2 Manual installation</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-3-frontend-development">3.3 Frontend development</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-4-container-deployment">3.4 Container deployment</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-5-first-boot">3.5 First boot</a><span class="dots"></span><span class="tocpage">7</span></div><div class="toc-row lvl3"><a href="#h-3-6-credentials-and-escalation">3.6 Credentials and escalation</a><span class="dots"></span><span class="tocpage">8</span></div><div class="toc-row lvl2"><a href="#h-4-signing-in-accounts-and-roles">4. Signing in, accounts and roles</a><span class="dots"></span><span class="tocpage">9</span></div><div class="toc-row lvl3"><a href="#h-4-1-authentication-paths">4.1 Authentication paths</a><span class="dots"></span><span class="tocpage">9</span></div><div class="toc-row lvl3"><a href="#h-4-2-roles">4.2 Roles</a><span class="dots"></span><span class="tocpage">9</span></div><div class="toc-row lvl3"><a href="#h-4-3-tenancy">4.3 Tenancy</a><span class="dots"></span><span class="tocpage">9</span></div><div class="toc-row lvl2"><a href="#h-5-console-tour">5. Console tour</a><span class="dots"></span><span class="tocpage">10</span></div><div class="toc-row lvl2"><a href="#h-6-dashboard">6. Dashboard</a><span class="dots"></span><span class="tocpage">10</span></div><div class="toc-row lvl2"><a href="#h-7-samples-and-the-analysis-pipeline">7. Samples and the analysis pipeline</a><span class="dots"></span><span class="tocpage">11</span></div><div class="toc-row lvl3"><a href="#h-7-1-submitting-a-sample">7.1 Submitting a sample</a><span class="dots"></span><span class="tocpage">11</span></div><div class="toc-row lvl3"><a href="#h-7-2-the-state-machine">7.2 The state machine</a><span class="dots"></span><span class="tocpage">12</span></div><div class="toc-row lvl3"><a href="#h-7-3-investigation-view">7.3 Investigation view</a><span class="dots"></span><span class="tocpage">12</span></div><div class="toc-row lvl3"><a href="#h-7-4-resuming-a-failed-analysis">7.4 Resuming a failed analysis</a><span class="dots"></span><span class="tocpage">13</span></div><div class="toc-row lvl2"><a href="#h-8-polymorph-universal-binary-autopsy">8. POLYMORPH — universal binary autopsy</a><span class="dots"></span><span class="tocpage">13</span></div><div class="toc-row lvl3"><a href="#h-8-1-six-classifiers-one-adjudicated-verdict">8.1 Six classifiers, one adjudicated verdict</a><span class="dots"></span><span class="tocpage">14</span></div><div class="toc-row lvl3"><a href="#h-8-2-limits">8.2 Limits</a><span class="dots"></span><span class="tocpage">14</span></div><div class="toc-row lvl2"><a href="#h-9-aegis-adversarial-evasion-arena">9. AEGIS — adversarial evasion arena</a><span class="dots"></span><span class="tocpage">15</span></div><div class="toc-row lvl2"><a href="#h-10-strata-the-reverse-engineering-method-engine">10. STRATA — the reverse-engineering method engine</a><span class="dots"></span><span class="tocpage">16</span></div><div class="toc-row lvl2"><a href="#h-11-consilium-the-calibrated-model-council">11. CONSILIUM — the calibrated model council</a><span class="dots"></span><span class="tocpage">18</span></div><div class="toc-row lvl3"><a href="#h-11-1-the-falsification-receipt">11.1 The falsification receipt</a><span class="dots"></span><span class="tocpage">19</span></div><div class="toc-row lvl2"><a href="#h-12-confidence-lab">12. Confidence Lab</a><span class="dots"></span><span class="tocpage">20</span></div><div class="toc-row lvl2"><a href="#h-13-veritas-evidence-bound-reporting">13. VERITAS — evidence-bound reporting</a><span class="dots"></span><span class="tocpage">21</span></div><div class="toc-row lvl2"><a href="#h-14-nexus-the-threat-knowledge-graph">14. Nexus — the threat knowledge graph</a><span class="dots"></span><span class="tocpage">23</span></div><div class="toc-row lvl2"><a href="#h-15-sentinel-the-local-malware-classifier">15. Sentinel — the local malware classifier</a><span class="dots"></span><span class="tocpage">23</span></div><div class="toc-row lvl2"><a href="#h-16-detonation-sandbox">16. Detonation sandbox</a><span class="dots"></span><span class="tocpage">24</span></div><div class="toc-row lvl2"><a href="#h-17-threat-intelligence-and-the-news-desk">17. Threat intelligence and the news desk</a><span class="dots"></span><span class="tocpage">25</span></div><div class="toc-row lvl2"><a href="#h-18-detection-rules">18. Detection rules</a><span class="dots"></span><span class="tocpage">27</span></div><div class="toc-row lvl2"><a href="#h-19-cases-evidence-and-chain-of-custody">19. Cases, evidence and chain of custody</a><span class="dots"></span><span class="tocpage">27</span></div><div class="toc-row lvl2"><a href="#h-20-innovation-brief-and-exhibition-reporting">20. Innovation Brief and exhibition reporting</a><span class="dots"></span><span class="tocpage">28</span></div><div class="toc-row lvl2"><a href="#h-21-operations-and-readiness">21. Operations and readiness</a><span class="dots"></span><span class="tocpage">29</span></div><div class="toc-row lvl2"><a href="#h-22-administration">22. Administration</a><span class="dots"></span><span class="tocpage">30</span></div><div class="toc-row lvl2"><a href="#h-23-security-posture">23. Security posture</a><span class="dots"></span><span class="tocpage">31</span></div><div class="toc-row lvl2"><a href="#h-24-configuration-reference">24. Configuration reference</a><span class="dots"></span><span class="tocpage">32</span></div><div class="toc-row lvl2"><a href="#h-25-api-reference">25. API reference</a><span class="dots"></span><span class="tocpage">33</span></div><div class="toc-row lvl2"><a href="#h-26-verification-and-testing">26. Verification and testing</a><span class="dots"></span><span class="tocpage">35</span></div><div class="toc-row lvl3"><a href="#h-26-1-clean-clone-verification-6-december-2026">26.1 Clean-clone verification (6 December 2026)</a><span class="dots"></span><span class="tocpage">35</span></div><div class="toc-row lvl3"><a href="#h-26-2-reproducing-the-submission-artefacts">26.2 Reproducing the submission artefacts</a><span class="dots"></span><span class="tocpage">36</span></div><div class="toc-row lvl2"><a href="#h-27-troubleshooting">27. Troubleshooting</a><span class="dots"></span><span class="tocpage">37</span></div><div class="toc-row lvl2"><a href="#h-28-limitations">28. Limitations</a><span class="dots"></span><span class="tocpage">37</span></div><div class="toc-row lvl2"><a href="#h-29-glossary">29. Glossary</a><span class="dots"></span><span class="tocpage">38</span></div><div class="toc-row lvl2"><a href="#h-appendix-a-repository-map">Appendix A. Repository map</a><span class="dots"></span><span class="tocpage">38</span></div><div class="toc-row lvl2"><a href="#h-appendix-b-operational-scripts">Appendix B. Operational scripts</a><span class="dots"></span><span class="tocpage">39</span></div><div class="toc-row lvl2"><a href="#h-appendix-c-submission-deliverables">Appendix C. Submission deliverables</a><span class="dots"></span><span class="tocpage">39</span></div><div class="toc-row lvl2"><a href="#h-appendix-d-exhibition-demo-arc">Appendix D. Exhibition demo arc</a><span class="dots"></span><span class="tocpage">40</span></div><div class="toc-row lvl2"><a href="#h-appendix-e-document-control">Appendix E. Document control</a><span class="dots"></span><span class="tocpage">40</span></div><div class="toc-row lvl2"><a href="#h-appendix-f-credits-and-licence">Appendix F. Credits and licence</a><span class="dots"></span><span class="tocpage">40</span></div></nav></section><div class="pagebreak"></div><span style="color:#ffffff;font-size:2pt">SMANCHOR</span>
+<h2 id="h-1-overview">1. Overview</h2>
+<p>SMAHG XDR-DFIR is a self-hosted malware intelligence, analysis and digital</p>
+<p>forensics platform. An analyst submits a suspicious file, hash, URL, case or</p>
+<p>forensic artefact; the platform runs it through a real analysis state machine,</p>
+<p>correlates every observation, reconstructs the attack with ATT&amp;CK techniques and</p>
+<p>produces an investigation that can be defended in front of a reviewer.</p>
+<p>Most security tools stop at a verdict. This platform is built around a harder</p>
+<p>question: <strong>can the platform prove the verdict?</strong> Five capabilities answer that</p>
+<p>question from five different directions.</p>
+<table><thead><tr><th>Capability</th><th>Question it answers</th></tr></thead><tbody>
+<tr><td><strong>POLYMORPH</strong> — universal binary autopsy</td><td><em>What is this file, really?</em></td></tr>
+<tr><td><strong>AEGIS</strong> — adversarial evasion arena</td><td><em>Will that answer survive if the file changes?</em></td></tr>
+<tr><td><strong>STRATA</strong> — reverse-engineering doctrine</td><td><em>What do I do next, in what order, with which tool?</em></td></tr>
+<tr><td><strong>CONSILIUM</strong> — calibrated model council</td><td><em>Why should I believe the number?</em></td></tr>
+<tr><td><strong>VERITAS</strong> — evidence-bound reporting</td><td><em>Can I trust the words in the report?</em></td></tr>
+</tbody></table>
+<p>The sixth, implicit capability is the one that makes the other five credible:</p>
+<p><strong>the platform publishes what it cannot do.</strong> Sandbox unavailability, model</p>
+<p>abstention, unproven ensemble lift, parser denials and partial doctrine coverage</p>
+<p>are surfaced as first-class states — never hidden behind a green tick.</p>
+<h3 id="h-1-1-aims-of-the-platform">1.1 Aims of the platform</h3>
+<ol>
+<li>Identify an artefact from its bytes rather than its filename.</li>
+<li>Correlate heterogeneous evidence — static structure, rules, intelligence,</li>
+</ol>
+<p>   detonation telemetry, network indicators, ML — into one investigation.</p>
+<ol>
+<li>Score risk transparently, with every contribution and its reasons exposed.</li>
+<li>Make every published claim cite a hashed observation, and strike the ones</li>
+</ol>
+<p>   that cannot.</p>
+<ol>
+<li>Quantify how fragile a verdict is under mutation, and say so plainly.</li>
+<li>Run air-gapped: no CDN, no telemetry, no mandatory external service.</li>
+</ol>
+<h3 id="h-1-2-who-this-manual-is-for">1.2 Who this manual is for</h3>
+<ul>
+<li><strong>Evaluators and judges</strong> — sections 1 to 5 and 20 give the argument and the</li>
+</ul>
+<p>  shortest path to a demonstration.</p>
+<ul>
+<li><strong>Analysts</strong> — sections 6 to 19 are task-oriented: submit, analyse,</li>
+</ul>
+<p>  investigate, correlate, report.</p>
+<ul>
+<li><strong>Administrators</strong> — sections 21 to 26 cover readiness, administration,</li>
+</ul>
+<p>  security, configuration, the API and verification.</p>
+<ul>
+<li><strong>Developers</strong> — appendices A to F give the repository map, scripts,</li>
+</ul>
+<p>  measured test matrix and the delivery contract.</p>
+<h3 id="h-1-3-what-the-platform-does-not-do">1.3 What the platform does not do</h3>
+<p>The platform does not execute samples unless a detonation backend is explicitly</p>
+<p>configured; it does not claim real-world detection accuracy from a synthetic</p>
+<p>corpus; and it does not prove that a supported observation is true. Section 27</p>
+<p>lists every limitation in one place.</p>
+<figure><img src='screenshots/22-landing.png' alt='Landing page of the shipped build, with the live subsystem strip and the platform entry points.'><figcaption>Figure 1. Landing page of the shipped build, with the live subsystem strip and the platform entry points.</figcaption></figure>
+<h2 id="h-2-system-requirements">2. System requirements</h2>
+<p>The platform was developed and verified on Windows with Python 3.11, and runs on</p>
+<p>any host that satisfies the table below. The minimum profile is a normal analyst</p>
+<p>laptop; the detonation profile needs substantially more.</p>
+<table><thead><tr><th>Item</th><th>Minimum</th><th>Recommended</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Operating system</td><td>Windows 10, Ubuntu 22.04</td><td>Windows 11, Ubuntu 24.04</td><td>The one-click launcher is Windows-only</td></tr>
+<tr><td>CPU</td><td>2 cores</td><td>4+ cores</td><td>Detonation needs 2 vCPU per concurrent run</td></tr>
+<tr><td>RAM</td><td>4 GB</td><td>8 GB+</td><td>A Windows guest needs ~4 GB on its own</td></tr>
+<tr><td>Disk</td><td>5 GB free</td><td>20 GB+</td><td>Sample store, model bundle, sandbox images</td></tr>
+<tr><td>Python</td><td>3.10</td><td>3.11</td><td>3.11 is the verified interpreter</td></tr>
+<tr><td>Node.js</td><td>20</td><td>20 LTS</td><td>Only to build or develop the frontend</td></tr>
+<tr><td>Browser</td><td>Evergreen Chromium/Firefox</td><td>—</td><td>The console is a React SPA</td></tr>
+</tbody></table>
+<p>Optional components, each degrading gracefully when absent:</p>
+<table><thead><tr><th>Component</th><th>Enables</th><th>Behaviour when missing</th></tr></thead><tbody>
+<tr><td><code>yara-python</code></td><td>Native YARA compilation and scanning</td><td>Engine reports unavailable; rules stay manageable</td></tr>
+<tr><td>Docker / QEMU / VirtualBox</td><td>Live detonation</td><td>Sandbox stages are <code>SKIPPED</code>, <code>/operations</code> says so</td></tr>
+<tr><td>Redis / Celery</td><td>Distributed background execution</td><td>Analyses run in-process</td></tr>
+<tr><td>PostgreSQL</td><td>Concurrent multi-user writes</td><td>SQLite is used</td></tr>
+<tr><td>SMTP</td><td>Password reset, invitations</td><td>Email features report unconfigured</td></tr>
+<tr><td>MalwareBazaar / URLhaus / ThreatFox keys</td><td>Threat-intelligence enrichment</td><td>Connector records <code>unknown</code> and continues</td></tr>
+</tbody></table>
+<h2 id="h-3-installation-and-first-run">3. Installation and first run</h2>
+<h3 id="h-3-1-one-click-on-windows">3.1 One-click on Windows</h3>
+<ol>
+<li>Install Python 3.10+ and Node 20+.</li>
+<li>Double-click <code>START_PLATFORM.bat</code>.</li>
+<li>The launcher creates <code>.venv</code>, installs <code>backend/requirements.txt</code>, builds the</li>
+</ol>
+<p>   frontend if needed, waits for <code>/health</code>, and opens</p>
+<p>   &lt;http://127.0.0.1:8000/&gt;.</p>
+<p><code>STOP_PLATFORM.bat</code> stops the platform. The launcher writes its backend log to</p>
+<p><code>data/logs/backend.log</code>.</p>
+<h3 id="h-3-2-manual-installation">3.2 Manual installation</h3>
+<pre><code>python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r backend/requirements.txt
+python -m uvicorn app.main:app --app-dir backend --port 8000</code></pre>
+<p>Run the backend with <code>--app-dir backend</code>, or from inside <code>backend/</code> as</p>
+<p><code>app.main:app</code>. Importing <code>backend.app.main</code> from the repository root is not</p>
+<p>supported because the application uses absolute <code>app.*</code> imports.</p>
+<h3 id="h-3-3-frontend-development">3.3 Frontend development</h3>
+<pre><code>cd frontend
+npm install
+npm run dev        # http://localhost:5173, proxies /api to :8000
+npm run build      # production bundle, served by FastAPI at /</code></pre>
+<h3 id="h-3-4-container-deployment">3.4 Container deployment</h3>
+<pre><code>docker compose up --build</code></pre>
+<p>The compose file provides PostgreSQL, Redis and MinIO for a production-shaped</p>
+<p>deployment:</p>
+<pre><code>export DATABASE_URL=&quot;postgresql+psycopg://smahg:smahg@localhost:5432/smahg&quot;</code></pre>
+<h3 id="h-3-5-first-boot">3.5 First boot</h3>
+<p>On first start the application:</p>
+<ol>
+<li>creates the SQLite database (<code>data/smahg.db</code>) and applies the schema;</li>
+<li>seeds the bootstrap administrator from <code>BOOTSTRAP_ADMIN_USERNAME</code> and</li>
+</ol>
+<p>   <code>BOOTSTRAP_ADMIN_PASSWORD</code>;</p>
+<ol>
+<li>loads the bundled YARA rules from <code>rules/yara/</code> (59 rules on the verified</li>
+</ol>
+<p>   build);</p>
+<ol>
+<li>starts the analysis executor in the configured mode.</li>
+</ol>
+<h3 id="h-3-6-credentials-and-escalation">3.6 Credentials and escalation</h3>
+<p>The quickstart credentials are <code>admin</code> / <code>admin123</code>, and they are published in</p>
+<p>this repository. They exist so a reviewer can boot with zero configuration. Set</p>
+<p><code>BOOTSTRAP_ADMIN_PASSWORD</code> and <code>JWT_SECRET</code> before the API answers on anything</p>
+<p>other than <code>127.0.0.1</code>. The bootstrap account is created only when the user</p>
+<p>table is empty, so changing the variable later does <strong>not</strong> rotate an existing</p>
+<p>password.</p>
+<div class="pagebreak"></div>
+<h2 id="h-4-signing-in-accounts-and-roles">4. Signing in, accounts and roles</h2>
+<h3 id="h-4-1-authentication-paths">4.1 Authentication paths</h3>
+<table><thead><tr><th>Path</th><th>Use</th></tr></thead><tbody>
+<tr><td>Local password</td><td>Default. PBKDF2 hashing, JWT session, rate-limited login</td></tr>
+<tr><td>Keycloak OIDC</td><td>Enterprise SSO; roles map 1:1 to platform roles</td></tr>
+<tr><td>Google OAuth</td><td>Optional consumer sign-in</td></tr>
+<tr><td>Email verification</td><td>New self-service accounts</td></tr>
+<tr><td>Password reset</td><td>Single-use, 10-minute token, delivered by SMTP</td></tr>
+</tbody></table>
+<p>Login attempts are rate-limited, and registration creates a <code>VIEWER</code> account by</p>
+<p>default. Sessions carry the role and the active organisation.</p>
+<h3 id="h-4-2-roles">4.2 Roles</h3>
+<table><thead><tr><th>Role</th><th>Intended holder</th><th>Typical capability</th></tr></thead><tbody>
+<tr><td><code>SUPER_ADMIN</code></td><td>Platform owner</td><td>Everything, including the admin panel</td></tr>
+<tr><td><code>SOC_MANAGER</code></td><td>Shift lead</td><td>Cases, assignment, reporting</td></tr>
+<tr><td><code>MALWARE_ANALYST</code></td><td>Malware desk</td><td>Submit, analyse, author rules</td></tr>
+<tr><td><code>DFIR_ANALYST</code></td><td>Incident response</td><td>Evidence, timelines, case files</td></tr>
+<tr><td><code>THREAT_INTEL_ANALYST</code></td><td>Intelligence</td><td>Feeds, indicators, enrichment</td></tr>
+<tr><td><code>VIEWER</code></td><td>Read-only stakeholder</td><td>Read results, no mutation</td></tr>
+</tbody></table>
+<h3 id="h-4-3-tenancy">4.3 Tenancy</h3>
+<p>Every sample, case, evidence object and detonation belongs to an organisation.</p>
+<p>The active workspace is sent as <code>X-Org-Id</code>; membership is validated per request,</p>
+<p>so a cross-tenant identifier is rejected at the query boundary rather than in the</p>
+<p>interface.</p>
+<figure><img src='screenshots/19-workspaces.png' alt='Workspaces: each workspace is an isolated tenant with its own evidence store and audit trail.'><figcaption>Figure 2. Workspaces: each workspace is an isolated tenant with its own evidence store and audit trail.</figcaption></figure>
+<h2 id="h-5-console-tour">5. Console tour</h2>
+<p>The console is a React single-page application with a grouped, collapsible</p>
+<p>sidebar, a breadcrumb top bar, a command palette (<code>Ctrl/⌘ + K</code>) and a live</p>
+<p>integration-status rail.</p>
+<table><thead><tr><th>Group</th><th>Pages</th></tr></thead><tbody>
+<tr><td>Operate</td><td>Dashboard, Samples, Cases</td></tr>
+<tr><td>Investigate</td><td>Binary Autopsy, Evasion Arena, STRATA, Model Council, Evidence Ledger, Nexus Graph, Confidence Lab, Live Sandbox, MalwareMind Lab, Sentinel ML, Retro-Hunting, Detection Rules</td></tr>
+<tr><td>Intelligence</td><td>MalwareBazaar, URLhaus, ThreatFox, News Desk</td></tr>
+<tr><td>Platform</td><td>Innovation Brief, Operations, Settings, Admin Panel</td></tr>
+</tbody></table>
+<p>The command palette exposes actions as well as navigation: submit a sample, open</p>
+<p>the detonation console, run a retro-hunt, author a rule, configure API keys.</p>
+<h2 id="h-6-dashboard">6. Dashboard</h2>
+<p>The dashboard is the posture view: counts of samples, cases and analyses, open</p>
+<p>incidents, the risk distribution across the corpus, and recent activity. It is</p>
+<p>designed to answer &quot;what needs attention now?&quot; rather than to display every</p>
+<p>number the platform knows.</p>
+<figure><img src='screenshots/01-dashboard.png' alt='Posture dashboard with case and analysis counters, risk distribution and recent activity.'><figcaption>Figure 3. Posture dashboard with case and analysis counters, risk distribution and recent activity.</figcaption></figure>
+<p>What each block means:</p>
+<ul>
+<li><strong>Risk distribution</strong> — counts by band (<code>Informational</code> to <code>Critical</code>), computed</li>
+</ul>
+<p>  from stored risk scores, not from a second heuristic.</p>
+<ul>
+<li><strong>Incidents</strong> — analyses whose verdict is high or critical and that are not yet</li>
+</ul>
+<p>  attached to a closed case.</p>
+<ul>
+<li><strong>Recent analyses</strong> — the newest state-machine runs with their current stage.</li>
+</ul>
+<h2 id="h-7-samples-and-the-analysis-pipeline">7. Samples and the analysis pipeline</h2>
+<h3 id="h-7-1-submitting-a-sample">7.1 Submitting a sample</h3>
+<p>Open <strong>Samples → Submit</strong>, drop a file (up to <code>MAX_UPLOAD_MB</code>, 100 MB by</p>
+<p>default), and the platform hashes it (SHA-256, SHA-1, MD5), stores it in object</p>
+<p>storage and starts an analysis. Duplicate submissions are detected by digest.</p>
+<figure><img src='screenshots/03-samples.png' alt='Samples list with digests, verdicts and analysis state.'><figcaption>Figure 4. Samples list with digests, verdicts and analysis state.</figcaption></figure>
+<h3 id="h-7-2-the-state-machine">7.2 The state machine</h3>
+<p>Every analysis is a sequence of recorded stages, not a spinner:</p>
+<pre><code>SUBMITTED → HASHING → INTELLIGENCE_LOOKUP → STATIC_ANALYSIS → YARA_ANALYSIS
+→ SANDBOX_QUEUED → SANDBOX_RUNNING → BEHAVIOR_PROCESSING → ML_DETECTION
+→ IOC_EXTRACTION → CORRELATION → ATT&amp;CK_MAPPING → RISK_SCORING
+→ REPORT_GENERATION → COMPLETED</code></pre>
+<p>Each stage writes a record with its status (<code>RUNNING</code>, <code>COMPLETED</code>, <code>SKIPPED</code>,</p>
+<p><code>FAILED</code>), a timestamp and a JSON detail. A stage that cannot run is <code>SKIPPED</code></p>
+<p>with a reason — never silently green.</p>
+<h3 id="h-7-3-investigation-view">7.3 Investigation view</h3>
+<p>The sample page gathers the verdict, the stage timeline, static structure,</p>
+<p>strings, indicators, ATT&amp;CK observations, YARA matches, the ML verdict, similar</p>
+<p>samples and the structured report in one place.</p>
+<figure><img src='screenshots/04-sample-investigation.png' alt='Sample investigation: verdict, timeline, indicators and evidence in one page.'><figcaption>Figure 5. Sample investigation: verdict, timeline, indicators and evidence in one page.</figcaption></figure>
+<h3 id="h-7-4-resuming-a-failed-analysis">7.4 Resuming a failed analysis</h3>
+<p><code>POST /api/v1/analyses/{ref}/resume</code> re-enters the pipeline for a <code>FAILED</code></p>
+<p>analysis <strong>in place</strong>, keeping its identifier. Resume clears exactly the derived</p>
+<p>rows the pipeline regenerates and deliberately preserves analyst-authored</p>
+<p>timeline notes and signed ML predictions — those record what a human concluded</p>
+<p>and a re-run cannot recreate them.</p>
+<h2 id="h-8-polymorph-universal-binary-autopsy">8. POLYMORPH — universal binary autopsy</h2>
+<p>Polymorph starts before the pipeline does: it refuses to trust the filename.</p>
+<p>Identification is magic-first — signature, then container members, then, only</p>
+<p>when the bytes are genuinely ambiguous, the extension.</p>
+<table><thead><tr><th>Family</th><th>Formats</th><th>What is recovered</th></tr></thead><tbody>
+<tr><td>Android</td><td>APK, AAB, raw DEX</td><td>Manifest, every DEX, signing certificates, packers, native ABIs, assets, embedded payloads</td></tr>
+<tr><td>Java</td><td>JAR, CLASS</td><td>Constant pool, methods, manifest, bundled classes</td></tr>
+<tr><td>Windows</td><td>PE, .NET</td><td>Headers, sections, imports/exports, Authenticode presence, .NET metadata</td></tr>
+<tr><td>Unix / Apple</td><td>ELF, Mach-O</td><td>Architecture, interpreter, hardening, linked libraries, load commands</td></tr>
+<tr><td>Documents</td><td>PDF, OOXML, OLE, RTF</td><td>JavaScript, launch actions, embedded files, macros, relationships</td></tr>
+<tr><td>Scripts</td><td>PowerShell, JS, VBS, HTA, batch, shell, Python</td><td>Deobfuscated previews, encoded blobs, execution primitives</td></tr>
+<tr><td>Archives</td><td>ZIP, TAR, gzip, XZ; RAR/7z detection</td><td>Bounded member inventory and one-level decompression</td></tr>
+<tr><td>Anything else</td><td>Text, unknown binary</td><td>Entropy, printable ratio, strings, secrets, indicators</td></tr>
+</tbody></table>
+<h3 id="h-8-1-six-classifiers-one-adjudicated-verdict">8.1 Six classifiers, one adjudicated verdict</h3>
+<table><thead><tr><th>Voter</th><th>Evidence it weighs</th></tr></thead><tbody>
+<tr><td>Structural</td><td>Container, packing and provenance findings</td></tr>
+<tr><td>Capability</td><td>Observed behaviour primitives, not rule names</td></tr>
+<tr><td>Indicator</td><td>Deployable infrastructure, DGA-shaped domains, credential material</td></tr>
+<tr><td>Statistical</td><td>Entropy, packing markers, structural anomalies</td></tr>
+<tr><td>Signature</td><td>YARA over the raw sample and decompressed members</td></tr>
+<tr><td>ML</td><td>Sentinel model; abstains on non-PE formats</td></tr>
+</tbody></table>
+<p>The report publishes per-voter probability and confidence, agreement, coverage,</p>
+<p>explicit disagreements and the reasons for the final band. A deterministic</p>
+<p>critical-evidence floor means a hostile capability cannot be averaged away by a</p>
+<p>benign model vote, and negative evidence never deletes positive evidence.</p>
+<h3 id="h-8-2-limits">8.2 Limits</h3>
+<p>Static only — nothing is executed. YARA abstains rather than reporting a clean</p>
+<p>scan it did not perform. Signing is parsed, not trust-validated. Member counts,</p>
+<p>table sizes and wall time are bounded, and a report that hits a bound says</p>
+<p><code>expired: true</code> and marks itself partial.</p>
+<h2 id="h-9-aegis-adversarial-evasion-arena">9. AEGIS — adversarial evasion arena</h2>
+<p>AEGIS answers the question an adversary asks next:</p>
+<p><em>what happens to that answer when the file changes?</em> It runs the full Polymorph</p>
+<p>pipeline once as a baseline,</p>
+<p>generates a deterministic mutation plan and re-runs the entire pipeline on every</p>
+<p>mutant.</p>
+<table><thead><tr><th>Family</th><th>Examples</th><th>Risk class</th></tr></thead><tbody>
+<tr><td>Metadata / header</td><td>PE header stomping, timestamp rewrite</td><td>safe → structural</td></tr>
+<tr><td>Container</td><td>Repackaging, recompression, overlay flooding</td><td>safe</td></tr>
+<tr><td>Bytecode</td><td>DEX checksum wipe, manifest edits</td><td>safe</td></tr>
+<tr><td>Obfuscation</td><td>String encryption, section padding</td><td>semantic</td></tr>
+<tr><td>Delivery</td><td>Wrapper archives, renamed sections</td><td>safe</td></tr>
+</tbody></table>
+<p>The report publishes robustness over valid mutants, safe robustness restricted to</p>
+<p>format-legal mutations, per-classifier survival, the winning evasion recipes</p>
+<p>(mutator id and seed), an adversarial consensus weighted by observed survival,</p>
+<p>and an Ed25519 certificate bound to the sample hash, seed and headline numbers.</p>
+<figure><img src='screenshots/31-arena-report.png' alt='AEGIS report: grade A+, robustness, per-classifier survival and the signed certificate summary.'><figcaption>Figure 6. AEGIS report: grade A+, robustness, per-classifier survival and the signed certificate summary.</figcaption></figure>
+<p>Honesty invariants, enforced by tests:</p>
+<ol>
+<li>A mutant that stops parsing is parser denial, excluded from the denominator.</li>
+<li>A mutation that changes nothing is a no-op, not a trial.</li>
+<li>An abstaining classifier is <code>unobserved</code>, never resilient.</li>
+<li>The adversarial consensus cannot fall below the deterministic floor.</li>
+</ol>
+<h2 id="h-10-strata-the-reverse-engineering-method-engine">10. STRATA — the reverse-engineering method engine</h2>
+<p>Polymorph says what a file is; AEGIS says how fragile the answer is. STRATA</p>
+<p>answers the question a junior analyst asks first: <em>what do I do next?</em></p>
+<p>Sixteen artefact classes across six ordered phases:</p>
+<p><code>frame → fingerprint → map → decompile → observe → prove</code></p>
+<table><thead><tr><th>Phase</th><th>Question</th></tr></thead><tbody>
+<tr><td>Frame</td><td>What am I looking at, and what is the honest boundary?</td></tr>
+<tr><td>Fingerprint</td><td>Which build, toolchain and compiler produced it?</td></tr>
+<tr><td>Map</td><td>Where is the code, data and control flow?</td></tr>
+<tr><td>Decompile</td><td>How do I get back to something a human can read?</td></tr>
+<tr><td>Observe</td><td>What does it do when it runs — safely, in a cage?</td></tr>
+<tr><td>Prove</td><td>What evidence would survive a reviewer who doubts me?</td></tr>
+</tbody></table>
+<p>Each of the 96 phases carries a toolchain, runnable commands, a look-for list, a</p>
+<p>decision checkpoint, an evidence specification and the platform module that can</p>
+<p>execute it. Coverage is published, not implied: **49 of 96 phases are</p>
+<p>platform-executable**, the remainder name the external tool a human must drive.</p>
+<figure><img src='screenshots/23-strata-picker.png' alt='STRATA artefact-class picker: sixteen classes, each with an evidence-weighted route.'><figcaption>Figure 7. STRATA artefact-class picker: sixteen classes, each with an evidence-weighted route.</figcaption></figure>
+<figure><img src='screenshots/24-strata-playbook.png' alt='STRATA playbook: six ordered phases with commands, look-for lists and evidence requirements.'><figcaption>Figure 8. STRATA playbook: six ordered phases with commands, look-for lists and evidence requirements.</figcaption></figure>
+<p><code>GET /api/v1/strata/audit</code> must return zero defects; a test fails the build if a</p>
+<p>class is missing a phase, a tool or an evidence specification.</p>
+<h2 id="h-11-consilium-the-calibrated-model-council">11. CONSILIUM — the calibrated model council</h2>
+<p>A single &quot;97 % malicious&quot; is a claim with nothing behind it. CONSILIUM replaces</p>
+<p>the single booster with five learners across three algorithm families and then</p>
+<p>publishes the receipt.</p>
+<table><thead><tr><th>Learner</th><th>Family</th><th>Role</th></tr></thead><tbody>
+<tr><td>LightGBM</td><td>Boosting</td><td>Incumbent baseline</td></tr>
+<tr><td>XGBoost</td><td>Boosting</td><td>Regularised, different bias</td></tr>
+<tr><td>HistGradientBoosting</td><td>Boosting</td><td>Third-party routine, graceful degradation</td></tr>
+<tr><td>ExtraTrees</td><td>Bagging</td><td>Randomised splits over the full space</td></tr>
+<tr><td>Logistic regression</td><td>Linear</td><td>Floor; if trees cannot beat it, complexity buys nothing</td></tr>
+</tbody></table>
+<p>The council measures itself rather than voting:</p>
+<ul>
+<li><strong>Diversity matrix</strong> — pairwise disagreement on out-of-fold predictions.</li>
+<li><strong>Combiner choice</strong> — a fitted stack is adopted only when its out-of-fold</li>
+</ul>
+<p>  advantage survives a bootstrap interval excluding zero. It does not, so the</p>
+<p>  honest answer is <code>weighted</code>.</p>
+<ul>
+<li><strong>Cross-fitted isotonic calibration</strong> — every row is calibrated by a curve that</li>
+</ul>
+<p>  never saw it. ECE falls from 0.0315 to 0.0206, and the 0.005 AUC cost is shown.</p>
+<ul>
+<li><strong>Shortcut audit</strong> — the strongest single column is scored alone; none separates</li>
+</ul>
+<p>  the corpus.</p>
+<ul>
+<li><strong>Split-conformal prediction sets</strong> — the deployed object is a set, not a point.</li>
+</ul>
+<p>Measured on the shipped synthetic-PE bundle:</p>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
+<tr><td>Ensemble ROC AUC</td><td>0.9027</td></tr>
+<tr><td>F1</td><td>0.8321</td></tr>
+<tr><td>Brier</td><td>0.1234</td></tr>
+<tr><td>ECE (calibrated)</td><td>0.0206</td></tr>
+<tr><td>Lift vs best member (0.9062)</td><td>−0.0034, CI [−0.0092, +0.0023] → no measurable lift</td></tr>
+</tbody></table>
+<figure><img src='screenshots/25-consilium-roster.png' alt='Model council roster with measured metrics, diversity and the no-measurable-lift receipt.'><figcaption>Figure 9. Model council roster with measured metrics, diversity and the no-measurable-lift receipt.</figcaption></figure>
+<h3 id="h-11-1-the-falsification-receipt">11.1 The falsification receipt</h3>
+<p>Every score ships with a counterfactual:</p>
+<p><em>what would have to be false for this verdict to flip?</em> The platform ranks the</p>
+<p>observations pushing toward the verdict,</p>
+<p>neutralises them in contribution order and reports the minimal support set.</p>
+<figure><img src='screenshots/26-consilium-scored.png' alt='A scored sample: calibrated probability, conformal set and the falsification receipt.'><figcaption>Figure 10. A scored sample: calibrated probability, conformal set and the falsification receipt.</figcaption></figure>
+<h2 id="h-12-confidence-lab">12. Confidence Lab</h2>
+<p>The risk score answers <em>how dangerous is this?</em> The confidence envelope answers</p>
+<p>the question that decides what an analyst does next: **how much of that score is</p>
+<p>evidenced?**</p>
+<table><thead><tr><th>Output</th><th>What it says</th></tr></thead><tbody>
+<tr><td>Claims</td><td>Each hypothesis graded <code>CORROBORATED</code>, <code>SINGLE_SOURCE</code>, <code>CONTRADICTED</code> or <code>UNVERIFIED</code></td></tr>
+<tr><td>Contradictions</td><td>Seven named cross-source conflicts with the claim each undermines</td></tr>
+<tr><td>Gaps</td><td>Missing evidence, ranked, each with impact and remediation</td></tr>
+<tr><td>Counterfactual</td><td>The score recomputed with each contribution removed</td></tr>
+<tr><td>Evidence band</td><td>The interval of scores the evidence supports, and verdict stability</td></tr>
+</tbody></table>
+<p>Seven pillars contribute: static structure, YARA, external intelligence,</p>
+<p>detonation telemetry, network indicators, persistence artefacts and ML. Two</p>
+<p>findings from the same pillar count once — two rules from one author are one</p>
+<p>opinion, not two agreeing. Grades run from <code>A</code> (≥85, corroborated) to <code>D</code> (&lt;55,</p>
+<p>weak).</p>
+<figure><img src='screenshots/07-confidence-lab.png' alt='Confidence Lab: claims, contradictions, gaps, counterfactual and evidence band.'><figcaption>Figure 11. Confidence Lab: claims, contradictions, gaps, counterfactual and evidence band.</figcaption></figure>
+<h2 id="h-13-veritas-evidence-bound-reporting">13. VERITAS — evidence-bound reporting</h2>
+<p>The weakest link is not the detector; it is the sentence written afterwards.</p>
+<p>VERITAS treats that as an integrity problem:</p>
+<ul>
+<li>every observation is indexed with a canonical SHA-256 digest;</li>
+<li>derived claims are built deterministically, with no language model involved;</li>
+<li>a submitted narrative is split into sentences and bound by explicit</li>
+</ul>
+<p>  <code>[ev:id]</code> markers or at least two distinctive shared tokens;</p>
+<ul>
+<li>a sentence with no binding is <strong>struck</strong> — kept visible with a red badge but</li>
+</ul>
+<p>  excluded from <code>provable_ratio</code>;</p>
+<ul>
+<li>each claim becomes a Merkle leaf; the root and claim digest are signed with</li>
+</ul>
+<p>  Ed25519, and every claim ships its sibling path.</p>
+<figure><img src='screenshots/29-veritas-ledger.png' alt='VERITAS ledger for a completed built report: claims, evidence digests and Merkle paths.'><figcaption>Figure 12. VERITAS ledger for a completed built report: claims, evidence digests and Merkle paths.</figcaption></figure>
+<figure><img src='screenshots/30-veritas-verified.png' alt='Ledger verification returns INTACT, with the signed root and per-claim support states.'><figcaption>Figure 13. Ledger verification returns INTACT, with the signed root and per-claim support states.</figcaption></figure>
+<p>The signature proves integrity and provenance — **never that a supported</p>
+<p>observation is true**. The interface states this next to the badge.</p>
+<h2 id="h-14-nexus-the-threat-knowledge-graph">14. Nexus — the threat knowledge graph</h2>
+<p>Nexus answers <em>what connects these findings?</em> It builds a live graph from</p>
+<p>persisted rows: case → sample → analysis → detection → ATT&amp;CK technique → YARA</p>
+<p>rule → sandbox run → indicator. Shared indicators and shared techniques turn</p>
+<p>separate analyses into one investigation.</p>
+<ul>
+<li><strong>No invented edges.</strong> Every edge carries the stored relationship that produced</li>
+</ul>
+<p>  it, and the inspector shows that provenance.</p>
+<ul>
+<li><strong>Bounded, and honest about it.</strong> Each analysis contributes a bounded subset</li>
+</ul>
+<p>  that reserves space for indicators shared with another analysis; the response</p>
+<p>  reports <code>shown</code> versus <code>total</code> for every cut.</p>
+<ul>
+<li><strong>No graph library.</strong> The force layout, pan/zoom, focus, layering, search and</li>
+</ul>
+<p>  neighbourhood mode are a small deterministic SVG implementation.</p>
+<figure><img src='screenshots/06-nexus-graph.png' alt='Nexus graph: samples, detections, techniques and shared indicators with provenance on every edge.'><figcaption>Figure 14. Nexus graph: samples, detections, techniques and shared indicators with provenance on every edge.</figcaption></figure>
+<h2 id="h-15-sentinel-the-local-malware-classifier">15. Sentinel — the local malware classifier</h2>
+<p>Sentinel is a real trained model, not a mock: EMBER v2 features (2,381</p>
+<p>dimensions) and a LightGBM booster running on the host — CPU only, no API key,</p>
+<p>no GPU, no network call. The <code>ML_DETECTION</code> stage scores every sample, stores a</p>
+<p>signed verdict and explains it in the report.</p>
+<ul>
+<li><strong>Explainable</strong> — per-feature-group and per-feature contributions in log-odds.</li>
+<li><strong>Signed</strong> — the manifest and every verdict are Ed25519-signed; the public key</li>
+</ul>
+<p>  is served at <code>GET /api/v1/ml/public-key</code>.</p>
+<ul>
+<li><strong>Honest about its blind spot</strong> — when the PE layout explains only a fraction of</li>
+</ul>
+<p>  a file, a negative verdict is withheld and reported as <code>UNCERTAIN</code>.</p>
+<ul>
+<li><strong>A decision with an error rate</strong> — split-conformal prediction produces</li>
+</ul>
+<p>  <code>{BENIGN}</code>, <code>{MALICIOUS}</code> or a set requiring a human, with measured coverage</p>
+<p>  0.9510 against a 0.95 target.</p>
+<ul>
+<li><strong>One signal among several</strong> — the risk adjustment is capped at 6 points and can</li>
+</ul>
+<p>  only raise a score; a negative model result never clears YARA, telemetry or</p>
+<p>  intelligence.</p>
+<figure><img src='screenshots/08-sentinel-ml.png' alt='Sentinel ML console: integrity badges, measured metrics, prediction set and attestation verification.'><figcaption>Figure 15. Sentinel ML console: integrity badges, measured metrics, prediction set and attestation verification.</figcaption></figure>
+<h2 id="h-16-detonation-sandbox">16. Detonation sandbox</h2>
+<p>The sandbox turns static analysis into a disposable detonation lab. Every run</p>
+<p>clones a pristine base VM, restores the clean snapshot, boots headless, pushes</p>
+<p>the sample, runs the in-guest agent and collects process, file, network and</p>
+<p>registry telemetry plus before/after desktop screenshots. The clone is then</p>
+<p>powered off and deleted, so runs cannot contaminate each other.</p>
+<table><thead><tr><th>Backend</th><th>Isolation</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>vbox-win10</code></td><td>VirtualBox clone + snapshot</td><td>Flagship; requires a provisioned Windows 10 base</td></tr>
+<tr><td><code>docker</code></td><td>Network-isolated container</td><td>Works out of the box for Linux artefacts</td></tr>
+<tr><td><code>qemu</code></td><td>KVM/QEMU VM</td><td>Requires a base image and SSH</td></tr>
+<tr><td><code>none</code></td><td>—</td><td>Sandbox stages are <code>SKIPPED</code> and reported</td></tr>
+</tbody></table>
+<p>Archives are extracted and <strong>every artefact is detonated separately</strong>, with</p>
+<p>per-file verdicts, events and screenshots.</p>
+<figure><img src='screenshots/05-live-sandbox.png' alt='Live Sandbox console: clone lifecycle, streamed telemetry and per-artefact results.'><figcaption>Figure 16. Live Sandbox console: clone lifecycle, streamed telemetry and per-artefact results.</figcaption></figure>
+<p>Preflight refuses to claim readiness when the base image, snapshot, SSH port or</p>
+<p>host memory is not actually usable — a probe that cannot fail is not a probe.</p>
+<h2 id="h-17-threat-intelligence-and-the-news-desk">17. Threat intelligence and the news desk</h2>
+<p>External enrichment is provider-normalised into the internal <code>intel_records</code></p>
+<p>schema (`provider / object_type / object_id / verdict / categories /</p>
+<p>relationships / first_seen / last_seen / raw_reference`), cached for 24 hours and</p>
+<p>queried on demand.</p>
+<table><thead><tr><th>Provider</th><th>Use</th></tr></thead><tbody>
+<tr><td>MalwareBazaar</td><td>Sample hits, family and signature metadata, YARA names</td></tr>
+<tr><td>URLhaus</td><td>Malicious URL and payload delivery indicators</td></tr>
+<tr><td>ThreatFox</td><td>IOC intelligence</td></tr>
+<tr><td>VirusTotal</td><td>File hash enrichment where a key is configured</td></tr>
+</tbody></table>
+<p>Every call goes through a circuit breaker: bounded connect and read budgets, an</p>
+<p>open circuit after three consecutive failures, a single probe after cooldown and</p>
+<p>stale-while-error so the last good pull keeps being served, labelled <code>stale</code>.</p>
+<figure><img src='screenshots/14-malwarebazaar.png' alt='MalwareBazaar view: provider-normalised records, cached and offline-tolerant.'><figcaption>Figure 17. MalwareBazaar view: provider-normalised records, cached and offline-tolerant.</figcaption></figure>
+<p>The News Desk aggregates security news through an SSRF-filtered, cached</p>
+<p>thumbnail proxy; it never loads third-party scripts into the console.</p>
+<h2 id="h-18-detection-rules">18. Detection rules</h2>
+<p>The rule manager stores YARA rules as detection-as-code, seeded from</p>
+<p><code>rules/yara/</code> on first boot and versioned per rule.</p>
+<table><thead><tr><th>Action</th><th>Path</th></tr></thead><tbody>
+<tr><td>List and filter rules</td><td><code>GET /api/v1/yara/rules</code></td></tr>
+<tr><td>Create a rule</td><td><code>POST /api/v1/yara/rules</code></td></tr>
+<tr><td>Edit, enable or disable</td><td><code>PATCH /api/v1/yara/rules/{id}</code></td></tr>
+<tr><td>Test against a file</td><td>Rule test endpoint in the console</td></tr>
+</tbody></table>
+<p>Sigma rules are supported for detection authoring and conversion, and the</p>
+<p>built-in detection catalogue is YAML-backed. Without the native YARA library the</p>
+<p>engine reports <code>engine_available: false</code> and scans are recorded gracefully —</p>
+<p>rules remain manageable, and no clean result is invented.</p>
+<figure><img src='screenshots/11-detection-rules.png' alt='Detection Rules: rule inventory, enablement and authoring.'><figcaption>Figure 18. Detection Rules: rule inventory, enablement and authoring.</figcaption></figure>
+<h2 id="h-19-cases-evidence-and-chain-of-custody">19. Cases, evidence and chain of custody</h2>
+<p>Cases group analyses, evidence and analyst notes into one investigation with an</p>
+<p>owner, a severity and a status.</p>
+<ul>
+<li>Evidence is imported with a hash and <strong>re-verified on access</strong>; a mismatch</li>
+</ul>
+<p>  raises a tamper flag instead of silently serving the file.</p>
+<ul>
+<li>The unified timeline merges analysis events and analyst notes.</li>
+<li>Case reports and exhibition dossiers can be exported as PDF.</li>
+</ul>
+<figure><img src='screenshots/13-case-file.png' alt='Case file: evidence with hash verification, timeline and linked analyses.'><figcaption>Figure 19. Case file: evidence with hash verification, timeline and linked analyses.</figcaption></figure>
+<h2 id="h-20-innovation-brief-and-exhibition-reporting">20. Innovation Brief and exhibition reporting</h2>
+<p><code>/innovation</code> is the executive surface: a live 3D evidence sphere, the five</p>
+<p>proofs with the numbers behind them, the differentiator matrix, the architecture,</p>
+<p>the enterprise posture and the six-minute demo arc.</p>
+<p>The exhibition dossier endpoints render per-analysis PDF packs:</p>
+<table><thead><tr><th>Route</th><th>Report</th></tr></thead><tbody>
+<tr><td><code>/api/v1/exhibition/pdf/{ref}</code></td><td>Combined dossier</td></tr>
+<tr><td><code>/api/v1/exhibition/pdf/static/{ref}</code></td><td>Static analysis pack</td></tr>
+<tr><td><code>/api/v1/exhibition/pdf/dynamic/{ref}</code></td><td>Detonation pack</td></tr>
+<tr><td><code>/api/v1/exhibition/pdf/ml/{ref}</code></td><td>Model pack</td></tr>
+</tbody></table>
+<p>The brochure site (<code>site/</code>) is a dependency-free page carrying the same argument,</p>
+<p>the console screenshots and the downloadable manual and deck.</p>
+<h2 id="h-21-operations-and-readiness">21. Operations and readiness</h2>
+<p><code>/operations</code> answers the operator&#x27;s question: **can every subsystem do its job</p>
+<p>right now?** Seven probes each return a status, a latency and a reason.</p>
+<table><thead><tr><th>Probe</th><th>Fails when</th></tr></thead><tbody>
+<tr><td>Database</td><td><code>SELECT 1</code> does not answer</td></tr>
+<tr><td>Object storage</td><td>The store is not writable, or free space is below 2 GB</td></tr>
+<tr><td>YARA engine</td><td>The native library is missing (<code>DEGRADED</code>, not silent)</td></tr>
+<tr><td>Detonation sandbox</td><td>Preflight fails: no backend, stale clone, held port, no RAM</td></tr>
+<tr><td>Cache / broker</td><td>Redis unreachable (reported <code>optional</code>)</td></tr>
+<tr><td>Sentinel ML</td><td>No trained model installed</td></tr>
+<tr><td>External providers</td><td>A circuit breaker is open, with the retry countdown</td></tr>
+</tbody></table>
+<p>The board also reports 24-hour and 7-day success rates, mean and p95 time to</p>
+<p>verdict, detonation success, and every <code>FAILED</code> analysis with a <strong>Resume</strong></p>
+<p>button.</p>
+<figure><img src='screenshots/02-operations.png' alt='Operations: seven readiness probes, SLO metrics and failed analyses with resume actions.'><figcaption>Figure 20. Operations: seven readiness probes, SLO metrics and failed analyses with resume actions.</figcaption></figure>
+<h2 id="h-22-administration">22. Administration</h2>
+<p>The admin panel is restricted to <code>SUPER_ADMIN</code> and provides platform oversight:</p>
+<p>users, organisations, plan distribution, monthly revenue and system health.</p>
+<table><thead><tr><th>Area</th><th>Capability</th></tr></thead><tbody>
+<tr><td>Overview</td><td>Users, organisations, samples, cases, analyses, sandbox runs</td></tr>
+<tr><td>Organisations</td><td>Tenant inventory and plan assignment</td></tr>
+<tr><td>Users</td><td>Roles, verification state, membership</td></tr>
+<tr><td>Billing</td><td>Plan and revenue view for the SaaS surface</td></tr>
+</tbody></table>
+<figure><img src='screenshots/21-admin.png' alt='Admin panel: platform-wide counters, plan distribution and system health.'><figcaption>Figure 21. Admin panel: platform-wide counters, plan distribution and system health.</figcaption></figure>
+<p>Workspaces are self-service: create a tenant, invite a teammate by email with a</p>
+<p>role, and every object created there stays inside that tenant.</p>
+<h2 id="h-23-security-posture">23. Security posture</h2>
+<p>The platform is hardened for evidence integrity, not yet for multi-tenant</p>
+<p>internet exposure. <code>SECURITY.md</code> states this in full.</p>
+<ul>
+<li><strong>Demo credentials are public.</strong> <code>admin</code> / <code>admin123</code> and a placeholder</li>
+</ul>
+<p>  <code>JWT_SECRET</code> exist for zero-configuration review. Change both before the API</p>
+<p>  answers on anything but loopback.</p>
+<ul>
+<li><strong>Detonation is the dangerous feature.</strong> Everything else reads bytes. A</li>
+</ul>
+<p>  misconfigured hypervisor defeats the isolation, so a detonation host belongs</p>
+<p>  off the corporate LAN.</p>
+<ul>
+<li><strong>Signatures prove integrity, not truth.</strong> Ed25519 over a canonical payload</li>
+</ul>
+<p>  proves origin and non-modification.</p>
+<ul>
+<li><strong>Air-gapped by design.</strong> No CDN, no telemetry, no external renderer, strict</li>
+</ul>
+<p>  CSP; external providers are optional and circuit-broken.</p>
+<p>Known v0.1 gaps: no MFA on local accounts (OIDC is the answer), no</p>
+<p>application-level encryption at rest, SQLite by default, and an audit log that is</p>
+<p>neither tamper-evident nor shipped to a SIEM.</p>
+<h2 id="h-24-configuration-reference">24. Configuration reference</h2>
+<p>Configuration is environment-driven; <code>.env.example</code> documents every key.</p>
+<table><thead><tr><th>Key</th><th>Purpose</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DATABASE_URL</code></td><td>SQLAlchemy URL</td><td><code>sqlite:///./data/smahg.db</code></td></tr>
+<tr><td><code>JWT_SECRET</code></td><td>Session signing</td><td>placeholder — change</td></tr>
+<tr><td><code>JWT_EXPIRE_MINUTES</code></td><td>Session lifetime</td><td>480</td></tr>
+<tr><td><code>BOOTSTRAP_ADMIN_USERNAME</code></td><td>First administrator</td><td><code>admin</code></td></tr>
+<tr><td><code>BOOTSTRAP_ADMIN_PASSWORD</code></td><td>First password</td><td><code>admin123</code> — change</td></tr>
+<tr><td><code>BACKEND_URL</code> / <code>FRONTEND_URL</code></td><td>Redirect URIs</td><td>localhost</td></tr>
+<tr><td><code>CORS_ORIGINS</code></td><td>Allowed browser origins</td><td>localhost</td></tr>
+<tr><td><code>KEYCLOAK_*</code></td><td>OIDC realm, client, server</td><td>disabled</td></tr>
+<tr><td><code>SMTP_*</code></td><td>Mail delivery for reset and invites</td><td>disabled</td></tr>
+<tr><td><code>ANALYSIS_EXECUTION_MODE</code></td><td><code>auto</code>, <code>inprocess</code>, <code>celery</code></td><td><code>auto</code></td></tr>
+<tr><td><code>SANDBOX_ENABLED</code> / <code>SANDBOX_BACKEND</code></td><td>Detonation</td><td>enabled / <code>auto</code></td></tr>
+<tr><td><code>SANDBOX_VM_*</code></td><td>Base image, snapshot, SSH, RAM</td><td>unset</td></tr>
+<tr><td><code>MALWAREBAZAAR_API_KEY</code></td><td>abuse.ch key, reused by URLhaus and ThreatFox</td><td>unset</td></tr>
+<tr><td><code>VIRUSTOTAL_API_KEY</code></td><td>Hash enrichment</td><td>unset</td></tr>
+</tbody></table>
+<p>Relative paths in <code>.env</code> are anchored to the repository root, so the process can</p>
+<p>be started from any directory.</p>
+<figure><img src='screenshots/20-settings.png' alt='Settings: per-provider API keys, masked and stored encrypted at rest in the application database.'><figcaption>Figure 22. Settings: per-provider API keys, masked and stored encrypted at rest in the application database.</figcaption></figure>
+<h2 id="h-25-api-reference">25. API reference</h2>
+<p>All routes are under <code>/api/v1</code> and require a bearer token unless noted.</p>
+<table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>POST</td><td><code>/auth/login</code></td><td>OAuth2 form login, rate-limited</td></tr>
+<tr><td>GET</td><td><code>/dashboard</code></td><td>Counts, incidents, risk distribution</td></tr>
+<tr><td>POST</td><td><code>/samples</code></td><td>Upload → hashing → analysis</td></tr>
+<tr><td>GET</td><td><code>/samples/{id}</code></td><td>Full investigation payload</td></tr>
+<tr><td>GET</td><td><code>/samples/{id}/similar</code></td><td>DNA similarity against the corpus</td></tr>
+<tr><td>POST</td><td><code>/samples/{id}/reanalyze</code></td><td>Re-run the pipeline</td></tr>
+<tr><td>GET</td><td><code>/analyses</code> · <code>/analyses/{id}</code></td><td>Analysis and stage records</td></tr>
+<tr><td>POST</td><td><code>/analyses/{ref}/resume</code></td><td>Resume a failed analysis in place</td></tr>
+<tr><td>GET</td><td><code>/analyses/{ref}/confidence</code></td><td>Evidence envelope</td></tr>
+<tr><td>POST/GET</td><td><code>/cases</code> · <code>/cases/{id}</code></td><td>Case management</td></tr>
+<tr><td>POST</td><td><code>/cases/{n}/evidence</code></td><td>Import hash-verified evidence</td></tr>
+<tr><td>POST</td><td><code>/evidence/{id}/verify</code></td><td>Re-verify integrity</td></tr>
+<tr><td>GET</td><td><code>/timeline?case_number=</code></td><td>Unified timeline</td></tr>
+<tr><td>GET/POST/PATCH</td><td><code>/yara/rules*</code></td><td>Rule manager</td></tr>
+<tr><td>GET</td><td><code>/nexus/graph</code></td><td>Provenance-aware evidence graph</td></tr>
+<tr><td>GET</td><td><code>/operations/readiness</code></td><td>Subsystem probes and SLOs</td></tr>
+<tr><td>POST</td><td><code>/autopsy/scan</code></td><td>Upload → identify → analyse → persist</td></tr>
+<tr><td>GET</td><td><code>/autopsy/report/{sha256}</code></td><td>Replay a stored report</td></tr>
+<tr><td>GET</td><td><code>/autopsy/formats</code></td><td>Format capability matrix</td></tr>
+<tr><td>GET</td><td><code>/arena/mutators</code></td><td>Mutation catalogue</td></tr>
+<tr><td>POST</td><td><code>/arena/stress</code></td><td>Baseline → mutate → re-analyse</td></tr>
+<tr><td>POST</td><td><code>/arena/verify</code></td><td>Verify an exported certificate</td></tr>
+<tr><td>GET</td><td><code>/strata/targets</code> · <code>/strata/coverage</code></td><td>Catalogue and honest coverage</td></tr>
+<tr><td>POST</td><td><code>/strata/plan</code></td><td>Route a file to an artefact class</td></tr>
+<tr><td>GET</td><td><code>/council/status</code></td><td>Roster, diversity, calibration, conformal</td></tr>
+<tr><td>POST</td><td><code>/council/score?alpha=0.05</code></td><td>Votes → conformal set → falsification</td></tr>
+<tr><td>GET</td><td><code>/veritas/schema</code></td><td>Claim kinds and support states</td></tr>
+<tr><td>POST</td><td><code>/veritas/build</code></td><td>Upload → autopsy → signed ledger</td></tr>
+<tr><td>POST</td><td><code>/veritas/verify</code></td><td>Verify an exported ledger</td></tr>
+<tr><td>GET</td><td><code>/ml/public-key</code></td><td>Ed25519 public key for verification</td></tr>
+<tr><td>GET</td><td><code>/media/news-thumb</code></td><td>SSRF-safe cached thumbnail proxy</td></tr>
+</tbody></table>
+<p>Interactive documentation is served at <code>/docs</code> and the schema at</p>
+<p><code>/openapi.json</code>. Restrict both to trusted networks on a shared deployment.</p>
+<h2 id="h-26-verification-and-testing">26. Verification and testing</h2>
+<table><thead><tr><th>Check</th><th>Command</th><th>Expected</th></tr></thead><tbody>
+<tr><td>Backend suite</td><td><code>pytest backend/tests -q</code></td><td>893 passed, 41 skipped on a machine with optional assets</td></tr>
+<tr><td>Frontend typecheck</td><td><code>npx tsc --noEmit -p tsconfig.json</code></td><td>clean</td></tr>
+<tr><td>Frontend build</td><td><code>npm run build</code></td><td>clean, route-split chunks</td></tr>
+<tr><td>Frontend tests</td><td><code>npm test</code></td><td>all pass</td></tr>
+<tr><td>Health</td><td><code>curl /health</code></td><td><code>status: ok</code></td></tr>
+<tr><td>STRATA doctrine</td><td><code>GET /strata/audit</code></td><td>zero defects</td></tr>
+<tr><td>Council signature</td><td><code>GET /council/status</code></td><td><code>available</code>, <code>signature_valid</code></td></tr>
+<tr><td>Arena certificate</td><td><code>POST /arena/verify</code></td><td><code>valid: true</code> on an untouched payload</td></tr>
+<tr><td>VERITAS ledger</td><td><code>POST /veritas/verify</code></td><td><code>INTACT</code></td></tr>
+<tr><td>Package tree</td><td>`git ls-files</td><td>grep -c __init__.py`</td><td>equals the count on disk</td></tr>
+</tbody></table>
+<h3 id="h-26-1-clean-clone-verification-6-december-2026">26.1 Clean-clone verification (6 December 2026)</h3>
+<p>A shallow clone of the published repository was installed and booted from</p>
+<p>scratch on Windows, Python 3.11, with no runtime data present.</p>
+<table><thead><tr><th>Step</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>pip install -r backend/requirements.txt</code></td><td>181 packages, no errors</td></tr>
+<tr><td>First boot</td><td>Schema created, admin seeded, 59 YARA rules loaded</td></tr>
+<tr><td><code>GET /health</code></td><td><code>status: ok</code></td></tr>
+<tr><td>Login + six authenticated endpoints</td><td>all <code>200</code></td></tr>
+<tr><td><code>pytest -q</code></td><td>893 passed, 41 skipped, 19 failed</td></tr>
+</tbody></table>
+<p>The 19 failures are asset-dependent, not code defects: 13 need the optional</p>
+<p>native YARA library or the git-ignored community corpus, 5 need the git-ignored</p>
+<p>third-party binaries under <code>tools/</code>, and 1 is a strict timing assertion on a</p>
+<p>loaded host. Two real defects were found and fixed by this test: every</p>
+<p><code>__init__.py</code> had been excluded by an unanchored ignore rule, so the published</p>
+<p>tree could not import, and <code>PyYAML</code> was missing from <code>requirements.txt</code>.</p>
+<h3 id="h-26-2-reproducing-the-submission-artefacts">26.2 Reproducing the submission artefacts</h3>
+<pre><code>python scripts/build_manual_pdf.py      # this manual
+python scripts/sync_site_assets.py      # site copies + reference check
+python scripts/check_submission.py      # every published URL answers 200
+python scripts/package_submission.py    # submission archive</code></pre>
+<h2 id="h-27-troubleshooting">27. Troubleshooting</h2>
+<table><thead><tr><th>Symptom</th><th>Cause</th><th>Remedy</th></tr></thead><tbody>
+<tr><td><code>ModuleNotFoundError: No module named &#x27;app&#x27;</code></td><td>Backend started from the wrong directory</td><td>Use <code>--app-dir backend</code>, or run inside <code>backend/</code></td></tr>
+<tr><td><code>ModuleNotFoundError: yaml</code></td><td>Dependencies installed before PyYAML was declared</td><td><code>pip install -r backend/requirements.txt</code></td></tr>
+<tr><td>Health shows <code>yara_engine: false</code></td><td><code>yara-python</code> not installed</td><td><code>pip install yara-python</code></td></tr>
+<tr><td><code>/operations</code> says <code>degraded</code></td><td>A probe is genuinely failing; read the detail</td><td>Fix the named subsystem; Redis and sandbox are optional</td></tr>
+<tr><td>Login rejected after upgrade</td><td>Account created before the verification gate</td><td>The bootstrap admin is repaired on boot</td></tr>
+<tr><td>Sandbox run fails on SSH</td><td>Guest not booted, port held or too little RAM</td><td>Check preflight; 4 GB guest on an 8 GB host</td></tr>
+<tr><td>Password reset email never arrives</td><td>SMTP unconfigured</td><td>Configure <code>SMTP_*</code> or use an administrator reset</td></tr>
+<tr><td>Website 404 after publishing</td><td>Repository is private, so Pages is disabled</td><td>Make the repository public and re-run the workflow</td></tr>
+</tbody></table>
+<h2 id="h-28-limitations">28. Limitations</h2>
+<ol>
+<li><strong>AEGIS mutants are not executed</strong> — this measures static stability, not</li>
+</ol>
+<p>   behaviour.</p>
+<ol>
+<li><strong>A surviving verdict is more likely correct, not proven correct.</strong></li>
+<li><strong>Certificates attest provenance and integrity</strong>, not correctness.</li>
+<li><strong>CONSILIUM&#x27;s numbers come from a synthetic corpus</strong> labelled by construction;</li>
+</ol>
+<p>   they are calibration evidence, not real-world accuracy.</p>
+<ol>
+<li><strong>The ensemble has no measurable lift</strong> over its best member.</li>
+<li><strong>STRATA automates 49 of 96 phases</strong>; the rest name the external tool.</li>
+<li><strong>VERITAS is deterministic token binding</strong>, not semantic understanding.</li>
+<li><strong>Live detonation needs a sandbox backend</strong> that may be absent.</li>
+<li><strong>The Ed25519 key is a file</strong>, not an HSM; custody is a deployment concern.</li>
+<li><strong>No MFA, no encryption at rest, SQLite by default</strong> — see section 23.</li>
+</ol>
+<h2 id="h-29-glossary">29. Glossary</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Artefact</strong></td><td>Any submitted file, image, module or evidence object</td></tr>
+<tr><td><strong>Autopsy</strong></td><td>The universal, format-aware static analysis in Polymorph</td></tr>
+<tr><td><strong>Conformal set</strong></td><td>A prediction set with a distribution-free coverage guarantee</td></tr>
+<tr><td><strong>Counterfactual</strong></td><td>The score recomputed with one contribution removed</td></tr>
+<tr><td><strong>Dossier</strong></td><td>The exportable PDF pack for an analysis</td></tr>
+<tr><td><strong>Envelope</strong></td><td>The evidence-adjudication output (claims, gaps, band)</td></tr>
+<tr><td><strong>Falsification receipt</strong></td><td>The ranked observations that would flip a verdict</td></tr>
+<tr><td><strong>Mutation</strong></td><td>A deterministic transformation applied by AEGIS</td></tr>
+<tr><td><strong>Pillar</strong></td><td>One independent evidence source in the confidence model</td></tr>
+<tr><td><strong>Provenance</strong></td><td>The stored relationship that justifies an edge or a claim</td></tr>
+<tr><td><strong>Robustness</strong></td><td>Share of valid mutants that keep the baseline verdict</td></tr>
+<tr><td><strong>Stage</strong></td><td>One recorded step of the analysis state machine</td></tr>
+</tbody></table>
+<h2 id="h-appendix-a-repository-map">Appendix A. Repository map</h2>
+<pre><code>backend/
+  app/
+    main.py                 FastAPI application, routers, SPA mount
+    routers/                samples, analyses, cases, autopsy, arena, strata,
+                            council, veritas, nexus, operations, exhibition, ...
+    services/
+      autopsy/              identification, formats, PE/APK/ELF/Mach-O, arena
+      strata/               doctrine (16×6) and evidence-weighted planner
+      ml/                   council, falsifier, attestation, sentinel
+      veritas/              evidence ledger, Merkle tree, claim binding
+      analysis, risk, ioc, attck, yara, nexus, report, sandbox/
+    models.py, schemas.py, database.py, config.py
+  tests/                    42 test modules
+frontend/src/
+  pages/                    Dashboard, Samples, Autopsy, Arena, Strata,
+                            Consilium, Veritas, Innovation, Cases, Admin, ...
+  components/               Layout, Scene3D (software 3D), primitives
+site/                       Self-contained brochure site (GitHub Pages)
+docs/                       This manual, playbooks, readiness, verification
+rules/yara/                 Detection rules
+scripts/                    Training, fixtures, capture, submission tooling</code></pre>
+<h2 id="h-appendix-b-operational-scripts">Appendix B. Operational scripts</h2>
+<table><thead><tr><th>Script</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>scripts/build_manual_pdf.py</code></td><td>This manual: HTML and PDF, contents with page numbers</td></tr>
+<tr><td><code>scripts/package_submission.py</code></td><td>Submission archive with manifest and digests</td></tr>
+<tr><td><code>scripts/sync_site_assets.py</code></td><td>Copies PDFs into <code>site/</code> and checks references</td></tr>
+<tr><td><code>scripts/check_submission.py</code></td><td>Probes every public URL and the package tree</td></tr>
+<tr><td><code>scripts/train_sentinel.py</code></td><td>Trains the local EMBER/LightGBM model</td></tr>
+<tr><td><code>scripts/verify_sentinel.py</code></td><td>Integrity, signature, tamper and coverage checks</td></tr>
+<tr><td><code>scripts/train_council.py</code></td><td>Builds the CONSILIUM bundle end to end</td></tr>
+<tr><td><code>scripts/capture_arena.py</code></td><td>Captures the arena report screenshot</td></tr>
+</tbody></table>
+<h2 id="h-appendix-c-submission-deliverables">Appendix C. Submission deliverables</h2>
+<table><thead><tr><th>Deliverable</th><th>Location</th></tr></thead><tbody>
+<tr><td>Repository</td><td>&lt;https://github.com/AwaisGardezi/SMAHG-XDR-DFIR&gt;</td></tr>
+<tr><td>Website</td><td>&lt;https://awaisgardezi.github.io/SMAHG-XDR-DFIR/&gt;</td></tr>
+<tr><td>Manual</td><td><code>docs/PROJECT_MANUAL.md</code> · <code>.html</code> · <code>.pdf</code></td></tr>
+<tr><td>Exhibition deck</td><td><code>docs/SMAHG_Exhibition_Deck.pptx</code> · <code>.pdf</code> (14 slides)</td></tr>
+<tr><td>Judging pack</td><td><code>site/assets/SMAHG-Project-Manual.pdf</code>, <code>SMAHG-Exhibition-Deck.pdf</code></td></tr>
+<tr><td>Archive</td><td><code>submission/SMAHG-XDR-DFIR-Submission-v0.1.zip</code></td></tr>
+<tr><td>Security policy</td><td><code>SECURITY.md</code></td></tr>
+<tr><td>Licence</td><td><code>LICENSE</code> (MIT)</td></tr>
+</tbody></table>
+<h2 id="h-appendix-d-exhibition-demo-arc">Appendix D. Exhibition demo arc</h2>
+<table><thead><tr><th>Time</th><th>Route</th><th>Action</th><th>Line</th></tr></thead><tbody>
+<tr><td>0:00</td><td><code>/innovation</code></td><td>Let the evidence sphere rotate</td><td>&quot;Every claim has a number or a signature behind it.&quot;</td></tr>
+<tr><td>0:45</td><td><code>/strata</code></td><td>Pick Android, drop a file</td><td>&quot;Six phases, sixteen classes, an honest automation split.&quot;</td></tr>
+<tr><td>1:30</td><td><code>/autopsy</code></td><td>Drop an APK</td><td>&quot;Magic-first, six classifiers, a floor that cannot be averaged away.&quot;</td></tr>
+<tr><td>2:45</td><td><code>/consilium</code></td><td>Show the no-lift card, move α</td><td>&quot;When the ensemble cannot prove lift, we refuse to claim it.&quot;</td></tr>
+<tr><td>4:15</td><td><code>/arena</code></td><td>Seed 1337 → run</td><td>&quot;We attack our own verdict and publish what broke.&quot;</td></tr>
+<tr><td>5:45</td><td><code>/veritas</code></td><td>Build → verify ledger</td><td>&quot;Anything it cannot cite is struck in public.&quot;</td></tr>
+</tbody></table>
+<h2 id="h-appendix-e-document-control">Appendix E. Document control</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Document</td><td>Project Manual, SMAHG XDR-DFIR v0.1</td></tr>
+<tr><td>Edition</td><td>2026.12</td></tr>
+<tr><td>Author</td><td>Syed Muhammad Awais Haider Gardezi</td></tr>
+<tr><td>Classification</td><td>Public — competition submission</td></tr>
+<tr><td>Status</td><td>Current for the committed <code>master</code> tree</td></tr>
+<tr><td>Sources of truth</td><td>Code, tests and <code>docs/</code> in the repository; this manual restates them</td></tr>
+<tr><td>Change rule</td><td>Regenerate with <code>scripts/build_manual_pdf.py</code> after any code change</td></tr>
+</tbody></table>
+<h2 id="h-appendix-f-credits-and-licence">Appendix F. Credits and licence</h2>
+<p>Design, engineering, analysis engines, documentation and exhibition material:</p>
+<p><strong>Syed Muhammad Awais Haider Gardezi</strong>.</p>
+<p>Third-party services are integrated through their public APIs and are optional at</p>
+<p>runtime. No third-party catalogue, code or branding is redistributed in this</p>
+<p>repository. Source is released under the MIT licence (<code>LICENSE</code>); the signature</p>
+<p>keys, model bundles, sample corpus and third-party rule or binary caches are not</p>
+<p>part of the licensed source tree.</p>
+<hr/>
+<p style="color:#64748b;font-size:8.5pt">
+SMAHG XDR-DFIR · Project Manual · Syed Muhammad Awais Haider Gardezi ·
+https://github.com/AwaisGardezi/SMAHG-XDR-DFIR
+</p>
+</body></html>

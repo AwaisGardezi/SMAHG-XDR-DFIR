@@ -1,0 +1,97 @@
+title: Encoded or Obfuscated PowerShell Execution
+status: test
+description: >-
+  PowerShell started with an encoded-command switch or an inline base64 decode.
+  Common in legitimate automation, but it is the default way malware hides a
+  payload from casual inspection.
+logsource:
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-enc'
+      - '-encodedcommand'
+      - '-e '
+      - 'frombase64string'
+  condition: selection
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+
+---
+
+title: PowerShell Download Cradle
+status: test
+description: >-
+  PowerShell fetching a remote payload in-line — the classic download-and-execute
+  first stage.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\powershell.exe'
+  selection_download:
+    CommandLine|contains:
+      - 'downloadstring'
+      - 'downloadfile'
+      - 'downloaddata'
+      - 'invoke-webrequest'
+      - 'start-bitstransfer'
+      - 'net.webclient'
+  condition: selection_image and selection_download
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - attack.t1059.001
+
+---
+
+title: Rundll32 Executing a Remote or Script Payload
+status: test
+description: >-
+  rundll32 asked to run JavaScript/VBScript or a URL. It is a signed Microsoft
+  binary, so this is a common proxy-execution and defence-evasion route.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\rundll32.exe'
+  selection_payload:
+    CommandLine|contains:
+      - 'javascript:'
+      - 'vbscript:'
+      - 'http://'
+      - 'https://'
+      - 'shell32.dll,shellopen'
+  condition: selection_image and selection_payload
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011
+
+---
+
+title: Certutil Used to Download or Decode a Payload
+status: test
+description: >-
+  certutil is a certificate utility, but its -urlcache and -decode switches make
+  it a convenient LOLBin for fetching and decoding remote payloads.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\certutil.exe'
+  selection_abuse:
+    CommandLine|contains:
+      - '-urlcache'
+      - '-decode'
+      - '-decodehex'
+      - '-verifyctl'
+  condition: selection_image and selection_abuse
+level: medium
+tags:
+  - attack.defense_evasion
+  - attack.t1140

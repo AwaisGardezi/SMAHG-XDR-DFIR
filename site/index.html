@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>document.documentElement.classList.add("js");</script>
+<title>SMAHG XDR-DFIR — Evidence you can verify</title>
+<meta name="description" content="SMAHG XDR-DFIR is an enterprise malware intelligence and digital forensics platform. It attacks its own verdicts, calibrates its own models, and strikes every sentence it cannot prove." />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090c" />
+<meta property="og:title" content="SMAHG XDR-DFIR — Evidence you can verify" />
+<meta property="og:description" content="Five capabilities that turn a malware verdict into defensible evidence: STRATA, Polymorph, CONSILIUM, AEGIS and VERITAS." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SMAHG XDR-DFIR" />
+<meta property="og:image" content="https://awaisgardezi.github.io/SMAHG-XDR-DFIR/assets/dashboard.png" />
+<meta property="og:image:alt" content="SMAHG XDR-DFIR console dashboard" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SMAHG XDR-DFIR — Evidence you can verify" />
+<meta name="twitter:description" content="An enterprise malware and DFIR platform that attacks its own verdicts, calibrates its own models, and strikes every sentence it cannot prove." />
+<meta name="twitter:image" content="https://awaisgardezi.github.io/SMAHG-XDR-DFIR/assets/dashboard.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Cpath d='M32 8 53 20v24L32 56 11 44V20L32 8Z' stroke='%2322d3ee' stroke-width='2.6' fill='none'/%3E%3Cpath d='M23 38v-7M30 41V28M37 38v-7M44 35v-4' stroke='%237dd3fc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#08090c; --s1:#0c0f14; --s2:#11151c; --s3:#171c25; --s4:#1e2430;
+    --e0:#1a2030; --e1:#232a3a; --e2:#333d52; --e3:#4a5672;
+    --ink0:#eef0f4; --ink1:#bcc3cf; --ink2:#8690a4; --ink3:#5a6478;
+    --cyan:#22d3ee; --cyan-dim:#0e7490; --violet:#a78bfa; --amber:#fbbf24;
+    --green:#34d399; --red:#f87171;
+    --mono:"Cascadia Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink0);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:rgba(34,211,238,.28);color:#fff}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ── nav ─────────────────────────────────────────────────────────── */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(8,9,12,.82);backdrop-filter:blur(18px) saturate(150%);border-bottom-color:var(--e1)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand b{display:block;font-size:17px;letter-spacing:.19em;font-weight:800;line-height:1.1}
+  .brand span{display:block;font-size:9px;letter-spacing:.3em;color:var(--cyan);font-weight:700}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{padding:8px 12px;border-radius:7px;font-size:13px;color:var(--ink2);transition:color .15s,background .15s}
+  .nav-links a:hover{color:var(--ink0);background:var(--s3)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 20px;font-size:13.5px;font-weight:600;transition:transform .16s,background .16s,border-color .16s}
+  .btn-primary{background:var(--cyan);color:#08090c}
+  .btn-primary:hover{background:#06b6d4;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--e2);color:var(--ink1)}
+  .btn-ghost:hover{border-color:rgba(34,211,238,.5);color:#fff}
+  .burger{display:none;background:none;border:1px solid var(--e2);color:var(--ink1);border-radius:8px;padding:8px 10px;font-size:16px}
+
+  /* ── hero ────────────────────────────────────────────────────────── */
+  .hero{position:relative;overflow:hidden;padding:150px 0 84px;border-bottom:1px solid var(--e1)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(1000px 560px at 14% -12%,rgba(34,211,238,.15),transparent 62%),
+    radial-gradient(820px 480px at 90% 12%,rgba(139,92,246,.11),transparent 60%)}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(900px 520px at 40% 20%,#000,transparent 85%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);
+    border-radius:999px;padding:6px 14px;font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#67e8f9}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(2.3rem,4.4vw,3.9rem);line-height:1.03;letter-spacing:-.028em;font-weight:800;margin:26px 0 0;color:#fff}
+  .grad{background:linear-gradient(96deg,#22d3ee,#7dd3fc 45%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin-top:22px;max-width:540px;font-size:15.5px;color:var(--ink1)}
+  .lede b{color:#fff;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;max-width:560px}
+  .stat{border-left:1px solid var(--e1);padding-left:14px}
+  .stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:3px;font-size:9.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink3)}
+
+  .stage{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto;width:100%}
+  #globe{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  .orbit{position:absolute;inset:7%;border:1px dashed rgba(34,211,238,.14);border-radius:50%;animation:spin 52s linear infinite;pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .globe-cap{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+  .specimen{position:absolute;left:-14px;bottom:26px;width:270px;border:1px solid rgba(74,86,114,.4);border-radius:12px;
+    background:linear-gradient(180deg,rgba(23,28,37,.92),rgba(12,15,20,.94));backdrop-filter:blur(14px);padding:14px;z-index:3;
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .specimen .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .specimen .file{font-family:var(--mono);font-size:11px;font-weight:600}
+  .tag{border:1px solid rgba(251,191,36,.35);background:rgba(245,158,11,.12);color:var(--amber);border-radius:5px;padding:2px 6px;font-size:8.5px;font-weight:800;letter-spacing:.08em;display:inline-flex;align-items:center;gap:4px}
+  .specimen .hash{font-family:var(--mono);font-size:9px;color:var(--ink3);margin-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:5px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--amber))}
+  .ttps{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px solid var(--e1)}
+  .ttp{font-family:var(--mono);font-size:8.5px;color:var(--ink2);border:1px solid var(--e2);border-radius:4px;padding:1px 5px}
+
+  /* ── power strip ─────────────────────────────────────────────────── */
+  .strip{border-bottom:1px solid var(--e1);background:rgba(12,15,20,.5);padding:14px 0}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+  .strip span{font-size:11px;color:var(--ink3);border:1px solid var(--e1);background:rgba(17,21,28,.6);border-radius:7px;padding:5px 11px}
+
+  /* ── sections ────────────────────────────────────────────────────── */
+  section{padding:76px 0;border-bottom:1px solid var(--e1);position:relative}
+  .kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+  h2{font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-.022em;font-weight:800;color:#fff;margin:8px 0 0;line-height:1.15}
+  .sub{max-width:620px;color:var(--ink2);font-size:13.5px;margin-top:12px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:30px}
+
+  .grid5{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .proof{position:relative;border:1px solid var(--e1);border-radius:14px;background:linear-gradient(180deg,var(--s2),var(--s1));padding:20px;transition:border-color .2s,transform .2s;overflow:hidden}
+  .proof:hover{border-color:rgba(34,211,238,.45);transform:translateY(-3px)}
+  .proof .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .proof .glyph{font-size:22px;line-height:1}
+  .proof h3{font-size:14px;letter-spacing:.03em;margin-top:14px;font-weight:800}
+  .proof .lane{font-size:8.5px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink3);margin-top:2px}
+  .proof .claim{font-size:13px;font-weight:600;color:var(--ink1);margin-top:14px;line-height:1.45}
+  .proof .measure{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:#67e8f9;border:1px solid var(--e1);background:rgba(8,9,12,.55);border-radius:7px;padding:8px 10px;margin-top:11px}
+  .proof .why{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:11px}
+  .proof .open{position:absolute;top:20px;right:20px;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--e2);border-radius:5px;padding:2px 7px}
+  .proof:hover .open{color:var(--cyan);border-color:rgba(34,211,238,.45)}
+  .proof.six{border-color:rgba(34,211,238,.32);background:linear-gradient(140deg,rgba(34,211,238,.1),var(--s2) 55%)}
+  .proof.six .claim{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.01em}
+
+  table{width:100%;border-collapse:collapse;border:1px solid var(--e1);border-radius:12px;overflow:hidden;font-size:12.5px}
+  thead tr{background:var(--s3)}
+  th{text-align:left;padding:11px 14px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+  td{padding:12px 14px;border-top:1px solid var(--e1);vertical-align:top;color:var(--ink2);line-height:1.6}
+  td:first-child{color:var(--ink1);font-weight:600;white-space:nowrap}
+  td:last-child{color:var(--ink0)}
+  tbody tr:nth-child(even){background:rgba(23,28,37,.35)}
+
+  .arch{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  .layers{display:flex;flex-direction:column;gap:9px}
+  .layer{display:flex;gap:12px;align-items:center;border:1px solid var(--e1);background:var(--s2);border-radius:10px;padding:12px 14px}
+  .layer i{width:5px;align-self:stretch;border-radius:99px;background:linear-gradient(180deg,var(--cyan),#6366f1)}
+  .layer b{display:block;font-size:12.5px;color:var(--ink0)}
+  .layer span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-top:2px}
+  .checks{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .checks div{display:flex;gap:10px;font-size:12.5px;color:var(--ink2)}
+  .checks i{flex:none;width:6px;height:6px;border-radius:50%;background:rgba(34,211,238,.75);margin-top:8px}
+
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .shot{border:1px solid var(--e1);border-radius:12px;overflow:hidden;background:var(--s2);transition:border-color .2s}
+  .shot:hover{border-color:var(--e2)}
+  .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .shot p{font-size:10.5px;color:var(--ink2);padding:9px 12px;border-top:1px solid var(--e1);display:flex;justify-content:space-between;gap:8px}
+  .shot p span{font-family:var(--mono);color:var(--ink3);font-size:9px}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .step{border:1px solid var(--e1);background:var(--s2);border-radius:10px;padding:14px}
+  .step .n{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cyan);display:flex;justify-content:space-between}
+  .step h4{font-size:12px;margin-top:9px;color:var(--ink0)}
+  .step p{font-size:10.5px;color:var(--ink2);margin-top:5px;line-height:1.55}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pillar{border:1px solid var(--e1);background:var(--s2);border-radius:11px;padding:16px}
+  .pillar .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pillar b{font-size:12.5px;color:var(--ink0)}
+  .pillar .g{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(52,211,153,.7)}
+  .pillar p{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.6}
+  .pillar span{display:block;font-family:var(--mono);font-size:9px;color:var(--ink3);border-top:1px solid var(--e1);padding-top:8px;margin-top:10px}
+
+  .author{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  .quote{border-left:3px solid var(--cyan);padding-left:18px;font-size:14px;color:var(--ink1);font-style:italic;line-height:1.7}
+
+  footer{padding:56px 0 34px;background:var(--s1)}
+  .foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+  .foot-links{display:flex;flex-wrap:wrap;gap:26px}
+  .foot-col b{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px}
+  .foot-col a{display:block;font-size:12px;color:var(--ink2);padding:2px 0}
+  .foot-col a:hover{color:var(--cyan)}
+  .fine{border-top:1px solid var(--e1);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:10.5px;color:var(--ink3)}
+
+  /* Progressive enhancement: content is visible by default and hidden only
+     after the script below confirms JS is running. Unconditional opacity:0
+     blanked the entire page in print, without JS, and in any full-page capture
+     that never scrolls. */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr}
+    .stage{max-width:430px;order:-1}
+    .specimen{display:none}
+    .grid5{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .arch,.author{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .nav-links{display:none}
+    .burger{display:block}
+    header.open .nav-links{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;
+      background:rgba(8,9,12,.98);border-bottom:1px solid var(--e1);padding:10px 18px 18px;backdrop-filter:blur(18px)}
+    .hero{padding-top:120px}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid5,.shots,.pillars,.steps{grid-template-columns:1fr}
+    section{padding:56px 0}
+    td:nth-child(2),th:nth-child(2){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .js .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="SMAHG XDR-DFIR home">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#38bdf8" stroke-width="1.3" opacity=".5"/>
+        <circle cx="32" cy="32" r="23" stroke="#38bdf8" stroke-width=".9" opacity=".28" stroke-dasharray="3 5"/>
+        <path d="M32 6.5 54 19.25v25.5L32 57.5 10 44.75v-25.5L32 6.5Z" stroke="#22d3ee" stroke-width="2.2" fill="rgba(14,30,52,.6)"/>
+        <path d="M22 38.5v-7M29.5 41V29M37 38.5v-7M44.5 35v-4.5" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <span><b>SMAHG</b><span>XDR · DFIR</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#proofs">Innovation</a>
+      <a href="#matrix">Differentiation</a>
+      <a href="#platform">Platform</a>
+      <a href="#demo">Demo</a>
+      <a href="#author">Author</a>
+    </nav>
+    <div style="display:flex;gap:9px;align-items:center">
+      <a class="btn btn-ghost" href="#demo" style="padding:9px 16px">Watch the arc</a>
+      <a class="btn btn-primary" href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR" style="padding:9px 16px">Repository ↗</a>
+      <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ══ HERO ═══════════════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="pill"><span class="dot"></span> Enterprise XDR · Malware Intel · DFIR</div>
+        <h1>See the whole attack,<br><span class="grad">file by file.</span></h1>
+        <p class="lede">
+          SMAHG accepts suspicious files, URLs, hashes and forensic evidence — then analyses,
+          correlates and reconstructs the attack. <b>Every conclusion carries its evidence, and
+          every headline number is measured or signed.</b>
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#proofs">Explore the innovation <span>→</span></a>
+          <a class="btn btn-ghost" href="#platform">See how it works</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>22</b><span>mutation operators</span></div>
+          <div class="stat"><b>5</b><span>model learners</span></div>
+          <div class="stat"><b>16×6</b><span>doctrine phases</span></div>
+          <div class="stat"><b>100%</b><span>signed claims</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="orbit" aria-hidden="true"></div>
+        <canvas id="globe" role="img" aria-label="Interactive 3D evidence sphere of ATT&CK techniques and indicators"></canvas>
+        <div class="globe-cap">drag to rotate · evidence sphere</div>
+        <div class="specimen">
+          <div class="row">
+            <span class="file">invoice_9634.exe</span>
+            <span class="tag"><span class="dot" style="width:4px;height:4px"></span> SUSPICIOUS</span>
+          </div>
+          <div class="hash">3f2a9c1b7e4d5a86c0f1e2b3d4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b</div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:9.5px;color:var(--ink3)">
+            <span>composite risk</span><span class="mono" style="color:var(--ink0);font-weight:600">34.5 / 100</span>
+          </div>
+          <div class="bar"><i style="width:34.5%"></i></div>
+          <div class="ttps"><span class="ttp">T1059</span><span class="ttp">T1547</span><span class="ttp">T1071</span><span style="margin-left:auto;font-size:9px;color:var(--ink3)">8 IOCs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>VirusTotal</span><span>MalwareBazaar</span><span>URLhaus</span><span>ThreatFox</span>
+      <span>MISP · STIX 2.1</span><span>YARA</span><span>ATT&amp;CK</span><span>Keycloak OIDC</span>
+      <span>PostgreSQL</span><span>Docker</span><span>Sigma</span>
+    </div>
+  </div>
+
+  <!-- ══ FIVE PROOFS ═══════════════════════════════════════════════ -->
+  <section id="proofs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">01 · The proofs</div>
+          <h2>Five capabilities, each with a number behind it</h2>
+        </div>
+        <p class="sub">Not a longer feature list — five answers to the one question every security purchase hides: <em>can you prove it?</em></p>
+      </div>
+
+      <div class="grid5">
+        <article class="proof reveal">
+          <span class="open">open</span>
+          <div class="top"><span class="glyph" style="color:#67e8f9">◈</span></div>
+          <h3>AEGIS</h3><div class="lane">Adversarial survival</div>
+          <p class="claim">A verdict is only worth what it survives.</p>
+          <p class="measure">22 deterministic mutators · 5 families<br>per-classifier survival matrix</p>
+          <p class="why">Every other scanner reports one answer for one file. AEGIS attacks its own answer and publishes which classifier broke — then signs the certificate with Ed25519.</p>
+        </article>
+
+        <article class="proof reveal">
+          <span class="open">open</span>
+          <div class="top"><span class="glyph" style="color:#c4b5fd">◇</span></div>
+          <h3>CONSILIUM</h3><div class="lane">Calibrated model council</div>
+          <p class="claim">Five opinions, one measurement, a probability that means what it says.</p>
+          <p class="measure">ROC AUC 0.9027 · ECE 0.0315 → 0.0206<br>conformal coverage 99.17% at α = 0.01</p>
+          <p class="why">Diversity is measured, calibration is cross-fitted, and when the ensemble cannot prove lift over its best member the UI prints “no measurable lift” instead of the prettier number.</p>
+        </article>
+
+        <article class="proof reveal">
+          <span class="open">open</span>
+          <div class="top"><span class="glyph" style="color:#6ee7b7">▣</span></div>
+          <h3>VERITAS</h3><div class="lane">Evidence-bound reporting</div>
+          <p class="claim">Every sentence must cite a hashed observation.</p>
+          <p class="measure">SHA-256 Merkle tree · Ed25519 attestation<br>unsupported claims struck in public</p>
+          <p class="why">It does not silently delete a hallucinated sentence — it shows you the censorship, excludes it from the provable ratio, and signs the ledger so nobody can put it back.</p>
+        </article>
+
+        <article class="proof reveal">
+          <span class="open">open</span>
+          <div class="top"><span class="glyph" style="color:#fcd34d">▤</span></div>
+          <h3>STRATA</h3><div class="lane">Reverse-engineering doctrine</div>
+          <p class="claim">A scanner output is not a workflow.</p>
+          <p class="measure">16 artefact classes × 6 phases<br>96 phases audited · 51% executable</p>
+          <p class="why">For every phase: the toolchain, the commands, the look-for list, the checkpoint and the evidence specification. It names which half still needs a human.</p>
+        </article>
+
+        <article class="proof reveal">
+          <span class="open">open</span>
+          <div class="top"><span class="glyph" style="color:#7dd3fc">◆</span></div>
+          <h3>POLYMORPH</h3><div class="lane">Universal autopsy</div>
+          <p class="claim">Magic first, consensus second, floor last.</p>
+          <p class="measure">PE · APK/AAB/DEX · ELF · Mach-O<br>documents · scripts · archives · 6 classifiers</p>
+          <p class="why">Identification comes from bytes, not extensions. Six independent classifiers publish their disagreements, and a deterministic critical-evidence floor cannot be averaged away by a model vote.</p>
+        </article>
+
+        <article class="proof six reveal">
+          <div class="top"><span class="glyph" style="color:#67e8f9">▥</span></div>
+          <h3>THE SIXTH FEATURE</h3>
+          <p class="claim">It tells you what it cannot do.</p>
+          <p class="why" style="font-size:12px">51% of STRATA phases are platform-executable. CONSILIUM prints “no measurable lift”. AEGIS counts parser denials as damage. The sandbox gap is published on Operations.</p>
+          <p class="why" style="border-top:1px solid var(--e1);padding-top:10px;font-style:italic">A tool that admits its limits is the only kind you can audit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MATRIX ════════════════════════════════════════════════════ -->
+  <section id="matrix">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">02 · Differentiation</div>
+          <h2>What the category ships vs. what this platform adds</h2>
+        </div>
+      </div>
+      <table class="reveal">
+        <thead><tr><th>Dimension</th><th>Industry default</th><th>SMAHG XDR-DFIR</th></tr></thead>
+        <tbody>
+          <tr><td>Verdict quality</td><td>One confidence number from one model</td><td>Six-classifier consensus with a deterministic floor, plus per-classifier survival under 22 mutations</td></tr>
+          <tr><td>Model honesty</td><td>“97% accurate” on an unseen test set</td><td>Measured diversity, cross-fitted calibration, a conformal coverage guarantee, and an interval that says when lift is not proven</td></tr>
+          <tr><td>Report integrity</td><td>A PDF anyone can edit</td><td>Sentence-level evidence binding, visible striking of unsupported claims, Merkle root + Ed25519 attestation</td></tr>
+          <tr><td>Analyst workflow</td><td>A tool list or a blank case</td><td>A 16 × 6 doctrine with ordered phases, checkpoints, evidence specs and an honest automation split</td></tr>
+          <tr><td>Deployment reality</td><td>A sandbox and a cloud account</td><td>Static analysis works air-gapped; every provider degrades gracefully and the gap is disclosed</td></tr>
+          <tr><td>Enterprise control</td><td>Shared key, admin password</td><td>JWT/OIDC SSO, six RBAC roles, tenant isolation, per-request org validation, audit on every write</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══ PLATFORM ══════════════════════════════════════════════════ -->
+  <section id="platform">
+    <div class="wrap arch">
+      <div class="reveal">
+        <div class="kicker">03 · Architecture</div>
+        <h2>One evidence spine, end to end</h2>
+        <p class="sub">Collection, analysis, correlation, reconstruction, explanation, detection and response share one state machine and one evidence model. A real 14-stage pipeline — no fake progress spinner.</p>
+        <div class="checks">
+          <div><i></i>Every write is audited with actor, tenant and target.</div>
+          <div><i></i>Every external provider degrades to an explicit “off”, never a silent empty result.</div>
+          <div><i></i>Every signed artefact names its key, payload hash and verification surface.</div>
+          <div><i></i>No CDN, no telemetry, no third-party renderer — the console works air-gapped.</div>
+        </div>
+      </div>
+      <div class="layers reveal">
+        <div class="layer"><i></i><div><b>Presentation</b><span>React 19 · TypeScript · Tailwind 4 · software 3D evidence sphere</span></div></div>
+        <div class="layer"><i></i><div><b>API</b><span>FastAPI · JWT/OIDC · RBAC · audit · threadpool execution</span></div></div>
+        <div class="layer"><i></i><div><b>Analysis engines</b><span>Polymorph · AEGIS · STRATA · CONSILIUM · VERITAS · YARA · IOC · ATT&amp;CK</span></div></div>
+        <div class="layer"><i></i><div><b>Knowledge</b><span>Nexus graph · Malware DNA · timeline · evidence ledger</span></div></div>
+        <div class="layer"><i></i><div><b>Platform</b><span>PostgreSQL-ready · SQLite default · Redis/Celery/S3 fallbacks · Docker</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SCREENSHOTS ═══════════════════════════════════════════════ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">04 · The console</div>
+          <h2>Real screens from the running platform</h2>
+        </div>
+        <p class="sub">Every screenshot is a captured page of the application, not a mock-up.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot reveal"><img src="assets/dashboard.png" alt="Platform dashboard with posture and incident summary" loading="lazy"><p>Posture dashboard <span>/</span></p></figure>
+        <figure class="shot reveal"><img src="assets/arena.png" alt="AEGIS evasion arena showing grade A+, MALICIOUS 95 and per-classifier survival" loading="lazy"><p>AEGIS arena report <span>/arena</span></p></figure>
+        <figure class="shot reveal"><img src="assets/strata.png" alt="STRATA playbook showing six ordered reverse-engineering phases" loading="lazy"><p>STRATA playbook <span>/strata</span></p></figure>
+        <figure class="shot reveal"><img src="assets/consilium.png" alt="CONSILIUM model roster and diversity matrix" loading="lazy"><p>CONSILIUM roster <span>/consilium</span></p></figure>
+        <figure class="shot reveal"><img src="assets/veritas.png" alt="VERITAS evidence ledger verified intact" loading="lazy"><p>VERITAS ledger <span>/veritas</span></p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DEMO ARC ══════════════════════════════════════════════════ -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">05 · The six-minute arc</div>
+          <h2>If you only watch one path</h2>
+        </div>
+        <span class="mono" style="font-size:11px;color:var(--ink3)">total ≈ 6:00</span>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n"><span>01</span><span>0:45</span></div><h4>Frame the artefact</h4><p>STRATA routes a dropped file to one of 16 classes and shows the runner-up candidates.</p></div>
+        <div class="step reveal"><div class="n"><span>02</span><span>1:15</span></div><h4>Identify it</h4><p>Polymorph publishes six classifiers, their disagreements and the deterministic floor.</p></div>
+        <div class="step reveal"><div class="n"><span>03</span><span>1:30</span></div><h4>Challenge the number</h4><p>CONSILIUM shows diversity, calibration, conformal sets and the falsification receipt.</p></div>
+        <div class="step reveal"><div class="n"><span>04</span><span>1:30</span></div><h4>Attack the answer</h4><p>AEGIS mutates the sample 22 ways and reports per-classifier survival under a signed certificate.</p></div>
+        <div class="step reveal"><div class="n"><span>05</span><span>1:00</span></div><h4>Prove the words</h4><p>VERITAS strikes unsupported sentences and verifies the Merkle ledger as INTACT.</p></div>
+      </div>
+      <p class="reveal" style="margin-top:26px;border-left:3px solid var(--cyan);padding-left:16px;font-size:13.5px;color:var(--ink1);font-style:italic;max-width:820px">
+        “We do not ask you to trust a verdict, a score or a paragraph. We show you the method, the disagreement, the calibration, the failure modes and the evidence for every sentence — and then we sign it.”
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ ENTERPRISE ════════════════════════════════════════════════ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">06 · Enterprise posture</div>
+          <h2>Built for a regulated SOC, not a demo</h2>
+        </div>
+        <span class="mono" style="font-size:10.5px;color:var(--ink3);border:1px solid var(--e1);border-radius:6px;padding:5px 9px">6 RBAC roles · tenant-scoped · audited</span>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal"><div class="h"><b>Tenant isolation</b><span class="g"></span></div><p>Every sample, case and evidence object is scoped to an organisation. Cross-tenant reads are rejected at the query boundary, not in the UI.</p><span>X-Org-Id validated per request</span></div>
+        <div class="pillar reveal"><div class="h"><b>Six-role RBAC</b><span class="g"></span></div><p>SUPER_ADMIN · SOC_MANAGER · MALWARE_ANALYST · DFIR_ANALYST · THREAT_INTEL · VIEWER, mapped 1:1 to OIDC roles.</p><span>capability matrix published</span></div>
+        <div class="pillar reveal"><div class="h"><b>Chain of custody</b><span class="g"></span></div><p>Evidence hashes are re-verified on access; a mismatch raises a tamper flag instead of silently serving the file.</p><span>SHA-256 verify-on-read</span></div>
+        <div class="pillar reveal"><div class="h"><b>Signed artefacts</b><span class="g"></span></div><p>Arena certificates and VERITAS ledgers are Ed25519-signed over a canonical payload bound to the sample hash and seed.</p><span>one-click verification</span></div>
+        <div class="pillar reveal"><div class="h"><b>Air-gapped by design</b><span class="g"></span></div><p>No font CDN, no telemetry, no external renderer. YARA, static engines and the model bundle all run locally.</p><span>strict CSP · self-hosted assets</span></div>
+        <div class="pillar reveal"><div class="h"><b>Disclosed readiness</b><span class="g"></span></div><p>Operations reports SLOs and exactly which subsystems are degraded. The platform never pretends a missing sandbox is available.</p><span>live readiness ledger</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ AUTHOR ════════════════════════════════════════════════════ -->
+  <section id="author">
+    <div class="wrap author">
+      <div class="reveal">
+        <div class="kicker">07 · Author</div>
+        <h2>Syed Muhammad Awais Haider Gardezi</h2>
+        <p class="sub">Security researcher and platform author. Focus: malware analysis and reverse engineering, digital forensics and incident response, detection engineering, threat-intelligence correlation.</p>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn btn-primary" href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR">View the repository ↗</a>
+          <a class="btn btn-ghost" href="manual.html">Read the project manual</a>
+        </div>
+      </div>
+      <blockquote class="quote reveal">
+        Can heterogeneous malware intelligence and forensic telemetry be automatically
+        correlated to reconstruct an attack — and surface previously unseen malware
+        behaviour? This platform is the working answer, with its limits printed next
+        to its results.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ══ JUDGING PACK ═════════════════════════════════════════════ -->
+  <section id="pack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">08 · Judging pack</div>
+          <h2>Everything on paper, downloadable</h2>
+        </div>
+        <span class="mono" style="font-size:10.5px;color:var(--ink3);border:1px solid var(--e1);border-radius:6px;padding:5px 9px">PDF · PPTX · one archive</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div class="reveal" style="border:1px solid var(--e1);border-radius:12px;padding:20px;background:var(--s1)">
+          <b style="display:block;font-size:14px">Project manual</b>
+          <p style="font-size:12.5px;color:var(--ink2);margin:8px 0 16px">Architecture, measurements and limitations — the full written submission.</p>
+          <a class="btn btn-ghost" href="assets/SMAHG-Project-Manual.pdf" download>Download PDF</a>
+        </div>
+        <div class="reveal" style="border:1px solid var(--e1);border-radius:12px;padding:20px;background:var(--s1)">
+          <b style="display:block;font-size:14px">Exhibition deck</b>
+          <p style="font-size:12.5px;color:var(--ink2);margin:8px 0 16px">14 slides with speaker notes: the argument, the proofs, the six-minute demo arc.</p>
+          <a class="btn btn-ghost" href="assets/SMAHG-Exhibition-Deck.pdf" download>Download PDF</a>
+        </div>
+        <div class="reveal" style="border:1px solid var(--e1);border-radius:12px;padding:20px;background:var(--s1)">
+          <b style="display:block;font-size:14px">Source archive</b>
+          <p style="font-size:12.5px;color:var(--ink2);margin:8px 0 16px">The full repository at <span class="mono">master</span>, with the deployed brochure site inside it.</p>
+          <a class="btn btn-ghost" href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR/archive/refs/heads/master.zip">Download ZIP</a>
+        </div>
+      </div>
+      <p class="reveal" style="margin-top:18px;font-size:12px;color:var(--ink3)">The manual and deck are generated from the same source tree as the platform, so the paper and the code cannot disagree.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:300px">
+        <a class="brand" href="#top" style="margin-bottom:12px">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6.5 54 19.25v25.5L32 57.5 10 44.75v-25.5L32 6.5Z" stroke="#22d3ee" stroke-width="2.2" fill="rgba(14,30,52,.6)"/>
+            <path d="M22 38.5v-7M29.5 41V29M37 38.5v-7M44.5 35v-4.5" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <span><b>SMAHG</b><span>XDR · DFIR</span></span>
+        </a>
+        <p style="font-size:11.5px;color:var(--ink3);margin-top:12px">Enterprise malware intelligence, dynamic analysis and digital forensics. Self-hosted, air-gap capable, evidence-bound.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col"><b>Project</b>
+          <a href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR">Repository</a>
+          <a href="manual.html">Project manual</a>
+          <a href="assets/SMAHG-Exhibition-Deck.pdf">Exhibition deck</a>
+          <a href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR/blob/master/docs/AEGIS_EXHIBITION.md">Exhibition playbook</a>
+        </div>
+        <div class="foot-col"><b>Capabilities</b>
+          <a href="#proofs">AEGIS · CONSILIUM</a>
+          <a href="#proofs">VERITAS · STRATA</a>
+          <a href="#proofs">Polymorph</a>
+        </div>
+        <div class="foot-col"><b>Run it</b>
+          <a href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR#quickstart">Quickstart</a>
+          <a href="https://github.com/AwaisGardezi/SMAHG-XDR-DFIR/blob/master/docs/EXHIBITION_READINESS.md">Readiness</a>
+          <a href="http://127.0.0.1:8000/">Local console</a>
+        </div>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© 2026 Syed Muhammad Awais Haider Gardezi · SMAHG XDR-DFIR</span>
+      <span class="mono">evidence, not adjectives</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   Evidence sphere — same perspective projection as the in-app scene,
+   dependency-free so the brochure works on any static host.
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById("globe");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const TAU = Math.PI * 2;
+
+  let w=0,h=0,raf=0,last=0,yaw=.6,pitch=-.22,vy=0,vp=0,drag=false,px=0,py=0;
+
+  function geo(lat,lon){
+    const la=lat*Math.PI/180, lo=lon*Math.PI/180;
+    return {x:Math.cos(la)*Math.cos(lo), y:Math.sin(la), z:Math.cos(la)*Math.sin(lo)};
+  }
+  function rot(v,y,p){
+    const cy=Math.cos(y), sy=Math.sin(y), cp=Math.cos(p), sp=Math.sin(p);
+    const x1=v.x*cy-v.z*sy, z1=v.x*sy+v.z*cy;
+    return {x:x1, y:v.y*cp-z1*sp, z:v.y*sp+z1*cp};
+  }
+  const NODES=(function(){
+    const out=[], n=240, g=Math.PI*(3-Math.sqrt(5));
+    for(let i=0;i<n;i++){
+      const y=1-(i/(n-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), t=g*i;
+      out.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r});
+    }
+    return out;
+  })();
+  const ANCHORS=[
+    {t:"T1059 · execution",lat:24,lon:18,c:"#22d3ee"},
+    {t:"T1547 · persistence",lat:-18,lon:96,c:"#a78bfa"},
+    {t:"T1071 · c2",lat:42,lon:172,c:"#fbbf24"},
+    {t:"T1027 · obfuscation",lat:-44,lon:240,c:"#22d3ee"},
+    {t:"T1566 · delivery",lat:8,lon:300,c:"#a78bfa"}
+  ];
+
+  function resize(){
+    const r=canvas.parentElement.getBoundingClientRect();
+    w=r.width; h=r.height;
+    canvas.width=Math.max(1,w*dpr); canvas.height=Math.max(1,h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  new ResizeObserver(resize).observe(canvas.parentElement);
+
+  function draw(t){
+    const dt=Math.min(.05,last?(t-last)/1000:.016); last=t;
+    if(!drag && !reduce){
+      yaw+=dt*.22+vy; pitch+=vp; vy*=.94; vp*=.9;
+      pitch+=(Math.max(-1.05,Math.min(1.05,pitch))-pitch)*.06;
+    }
+    const cx=w/2, cy=h/2, R=Math.min(w,h)*.355;
+    ctx.clearRect(0,0,w,h);
+
+    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.55);
+    glow.addColorStop(0,"rgba(34,211,238,.17)");
+    glow.addColorStop(.45,"rgba(34,211,238,.05)");
+    glow.addColorStop(1,"rgba(8,9,12,0)");
+    ctx.fillStyle=glow; ctx.fillRect(0,0,w,h);
+
+    // sphere body: a dark centre so front nodes read as *on* a surface
+    const body=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.02);
+    body.addColorStop(0,"rgba(20,40,54,.62)");
+    body.addColorStop(.62,"rgba(9,18,28,.55)");
+    body.addColorStop(1,"rgba(8,9,12,.18)");
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.fillStyle=body; ctx.fill();
+
+    const proj=v=>{ const s=1/(1.55-v.z*.22); return {x:cx+v.x*R*s, y:cy+v.y*R*s, z:v.z, s:s}; };
+
+    function arc(points,width,alpha,color){
+      ctx.beginPath();
+      points.forEach((p,i)=>{ const q=proj(rot(p,yaw,pitch)); i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y); });
+      ctx.strokeStyle=color; ctx.globalAlpha=alpha; ctx.lineWidth=width; ctx.stroke(); ctx.globalAlpha=1;
+    }
+
+    for(let lat=-60;lat<=60;lat+=30){
+      const pts=[]; for(let i=0;i<=120;i++) pts.push(geo(lat,i/120*360));
+      arc(pts,.75,.22,"#22d3ee");
+    }
+    for(let lon=0;lon<360;lon+=30){
+      const pts=[]; for(let i=0;i<=90;i++) pts.push(geo(-90+i/90*180,lon));
+      arc(pts,.75,.15,"#38bdf8");
+    }
+
+    [[1.15,.34,"#a78bfa"],[-.85,.26,"#fbbf24"]].forEach(([tilt,alpha,color])=>{
+      const pts=[];
+      for(let i=0;i<=160;i++){
+        const a=i/160*TAU, y=Math.cos(tilt), z=Math.sin(tilt);
+        pts.push(rot({x:Math.cos(a)*1.16, y:-Math.sin(a)*z*1.16, z:Math.sin(a)*y*1.16}, yaw*.55, pitch));
+      }
+      ctx.beginPath();
+      pts.forEach((p,i)=>{ const q=proj(p); i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y); });
+      ctx.strokeStyle=color; ctx.globalAlpha=alpha; ctx.lineWidth=1;
+      ctx.setLineDash([2,5]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    });
+
+    NODES.map((n,i)=>({...proj(rot(n,yaw,pitch)),i})).sort((a,b)=>a.z-b.z).forEach(n=>{
+      const d=(n.z+1)/2, hot=n.i%37===0;
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,(hot?.9+d*2.6:.7+d*1.9)*n.s,0,TAU);
+      ctx.fillStyle=hot?`rgba(251,191,36,${.15+d*.7})`:`rgba(125,211,252,${.12+d*.55})`;
+      ctx.fill();
+    });
+
+    if(!reduce){
+      const sweep=(t/1000*.55)%TAU, pts=[];
+      for(let i=0;i<=90;i++) pts.push(geo(-90+i/90*180,sweep*180/Math.PI));
+      arc(pts,1.4,.4,"#22d3ee");
+    }
+
+    ctx.save();
+    ctx.font="600 10px 'Cascadia Mono',ui-monospace,monospace";
+    ctx.textBaseline="middle";
+    ANCHORS.forEach(a=>{
+      const v=rot(geo(a.lat,a.lon),yaw,pitch);
+      if(v.z<.05) return;
+      const q=proj(v), d=Math.min(1,.35+v.z), lx=q.x+18, ly=q.y-16;
+      ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineTo(lx,ly);
+      ctx.strokeStyle=a.c; ctx.globalAlpha=.55*d; ctx.lineWidth=1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(q.x,q.y,3.1*q.s,0,TAU);
+      ctx.fillStyle=a.c; ctx.globalAlpha=d; ctx.fill();
+      const tw=ctx.measureText(a.t).width, bw=tw+16, bh=20;
+      let bx=lx+2, by=ly-bh/2;
+      if(bx+bw>w-8) bx=q.x-bw-16;
+      bx=Math.max(6,Math.min(w-bw-6,bx));
+      by=Math.max(6,Math.min(h-bh-6,by));
+      ctx.globalAlpha=.9*d;
+      ctx.beginPath();
+      const r=5;
+      ctx.moveTo(bx+r,by); ctx.arcTo(bx+bw,by,bx+bw,by+bh,r);
+      ctx.arcTo(bx+bw,by+bh,bx,by+bh,r); ctx.arcTo(bx,by+bh,bx,by,r);
+      ctx.arcTo(bx,by,bx+bw,by,r); ctx.closePath();
+      ctx.fillStyle="rgba(8,9,12,.82)"; ctx.fill();
+      ctx.strokeStyle=a.c; ctx.globalAlpha=.4*d; ctx.stroke();
+      ctx.globalAlpha=d; ctx.fillStyle=a.c; ctx.fillText(a.t,bx+8,by+bh/2+.5);
+      ctx.globalAlpha=1;
+    });
+    ctx.restore();
+
+    const rim=ctx.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.14);
+    rim.addColorStop(0,"rgba(34,211,238,0)");
+    rim.addColorStop(.7,"rgba(34,211,238,.10)");
+    rim.addColorStop(1,"rgba(34,211,238,0)");
+    ctx.fillStyle=rim; ctx.beginPath(); ctx.arc(cx,cy,R*1.2,0,TAU); ctx.fill();
+
+    raf=requestAnimationFrame(draw);
+  }
+  raf=requestAnimationFrame(draw);
+
+  canvas.addEventListener("pointerdown",e=>{
+    drag=true; px=e.clientX; py=e.clientY; vy=0; vp=0;
+    canvas.setPointerCapture(e.pointerId); canvas.style.cursor="grabbing";
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(!drag) return;
+    const dx=e.clientX-px, dy=e.clientY-py; px=e.clientX; py=e.clientY;
+    yaw+=dx*.006;
+    pitch=Math.max(-1.05,Math.min(1.05,pitch+dy*.005));
+    vy=dx*.0012; vp=dy*.001;
+  });
+  function up(){ drag=false; canvas.style.cursor="grab"; }
+  canvas.addEventListener("pointerup",up);
+  canvas.addEventListener("pointercancel",up);
+})();
+
+/* header state + mobile nav */
+(function(){
+  const hdr=document.getElementById("hdr"), burger=document.getElementById("burger");
+  const onScroll=()=>hdr.classList.toggle("solid",window.scrollY>10);
+  onScroll(); window.addEventListener("scroll",onScroll,{passive:true});
+  burger.addEventListener("click",()=>{
+    const open=hdr.classList.toggle("open");
+    burger.setAttribute("aria-expanded",String(open));
+  });
+  document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>hdr.classList.remove("open")));
+})();
+
+/* scroll reveal */
+(function(){
+  const els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("in")); return; }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+  els.forEach(e=>io.observe(e));
+  // Fail-safe: the page must never stay invisible because no scroll event
+  // arrived — printing, a headless full-page capture, or an embedded view.
+  setTimeout(()=>els.forEach(e=>e.classList.add("in")), 2000);
+})();
+</script>
+</body>
+</html>

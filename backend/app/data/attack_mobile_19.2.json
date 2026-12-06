@@ -1,0 +1,1677 @@
+{
+ "provenance": {
+  "attack_version": "19.2",
+  "domain": "mobile-attack",
+  "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-19.2.json",
+  "source_file": "mobile_attack_bundle.json",
+  "source_sha256": "acfa5ca2d93484476f79bf38590e2b55bb675fc0ce85e76bffa0af2c82dada64",
+  "generator": "infrastructure/build_mobile_attack_index.py",
+  "technique_count": 190,
+  "tactic_count": 14
+ },
+ "tactic_order": [
+  "network-effects",
+  "remote-service-effects",
+  "initial-access",
+  "execution",
+  "persistence",
+  "privilege-escalation",
+  "defense-evasion",
+  "credential-access",
+  "discovery",
+  "lateral-movement",
+  "collection",
+  "command-and-control",
+  "exfiltration",
+  "impact"
+ ],
+ "tactics": {
+  "initial-access": {
+   "name": "Initial Access",
+   "order": 2,
+   "external_id": "TA0027"
+  },
+  "exfiltration": {
+   "name": "Exfiltration",
+   "order": 12,
+   "external_id": "TA0036"
+  },
+  "persistence": {
+   "name": "Persistence",
+   "order": 4,
+   "external_id": "TA0028"
+  },
+  "privilege-escalation": {
+   "name": "Privilege Escalation",
+   "order": 5,
+   "external_id": "TA0029"
+  },
+  "command-and-control": {
+   "name": "Command and Control",
+   "order": 11,
+   "external_id": "TA0037"
+  },
+  "execution": {
+   "name": "Execution",
+   "order": 3,
+   "external_id": "TA0041"
+  },
+  "impact": {
+   "name": "Impact",
+   "order": 13,
+   "external_id": "TA0034"
+  },
+  "credential-access": {
+   "name": "Credential Access",
+   "order": 7,
+   "external_id": "TA0031"
+  },
+  "collection": {
+   "name": "Collection",
+   "order": 10,
+   "external_id": "TA0035"
+  },
+  "lateral-movement": {
+   "name": "Lateral Movement",
+   "order": 9,
+   "external_id": "TA0033"
+  },
+  "defense-evasion": {
+   "name": "Defense Evasion",
+   "order": 6,
+   "external_id": "TA0030"
+  },
+  "network-effects": {
+   "name": "Network Effects",
+   "order": 0,
+   "external_id": "TA0038"
+  },
+  "discovery": {
+   "name": "Discovery",
+   "order": 8,
+   "external_id": "TA0032"
+  },
+  "remote-service-effects": {
+   "name": "Remote Service Effects",
+   "order": 1,
+   "external_id": "TA0039"
+  }
+ },
+ "techniques": {
+  "T1398": {
+   "name": "Boot or Logon Initialization Scripts",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1399": {
+   "name": "Modify Trusted Execution Environment",
+   "tactics": [
+    "persistence",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1400": {
+   "name": "Modify System Partition",
+   "tactics": [
+    "persistence",
+    "defense-evasion",
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1401": {
+   "name": "Device Administrator Permissions",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1402": {
+   "name": "Broadcast Receivers",
+   "tactics": [
+    "execution",
+    "persistence"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1403": {
+   "name": "Modify Cached Executable Code",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1404": {
+   "name": "Exploitation for Privilege Escalation",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1405": {
+   "name": "Exploit TEE Vulnerability",
+   "tactics": [
+    "privilege-escalation",
+    "credential-access"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1406": {
+   "name": "Obfuscated Files or Information",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1406.001": {
+   "name": "Steganography",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1406"
+  },
+  "T1406.002": {
+   "name": "Software Packing",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1406"
+  },
+  "T1407": {
+   "name": "Download New Code at Runtime",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1408": {
+   "name": "Disguise Root/Jailbreak Indicators",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1409": {
+   "name": "Stored Application Data",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1410": {
+   "name": "Network Traffic Capture or Redirection",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1411": {
+   "name": "Input Prompt",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1412": {
+   "name": "Capture SMS Messages",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1413": {
+   "name": "Access Sensitive Data in Device Logs",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1414": {
+   "name": "Clipboard Data",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1415": {
+   "name": "URL Scheme Hijacking",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1416": {
+   "name": "URI Hijacking",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1417": {
+   "name": "Input Capture",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1417.001": {
+   "name": "Keylogging",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1417"
+  },
+  "T1417.002": {
+   "name": "GUI Input Capture",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1417"
+  },
+  "T1418": {
+   "name": "Software Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1418.001": {
+   "name": "Security Software Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1418"
+  },
+  "T1419": {
+   "name": "Device Type Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1420": {
+   "name": "File and Directory Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1421": {
+   "name": "System Network Connections Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1422": {
+   "name": "System Network Configuration Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1422.001": {
+   "name": "Internet Connection Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1422"
+  },
+  "T1422.002": {
+   "name": "Wi-Fi Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1422"
+  },
+  "T1423": {
+   "name": "Network Service Scanning",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1424": {
+   "name": "Process Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1425": {
+   "name": "Insecure Third-Party Libraries",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1426": {
+   "name": "System Information Discovery",
+   "tactics": [
+    "discovery"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1427": {
+   "name": "Attack PC via USB Connection",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1428": {
+   "name": "Exploitation of Remote Services",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1429": {
+   "name": "Audio Capture",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1430": {
+   "name": "Location Tracking",
+   "tactics": [
+    "discovery",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1430.001": {
+   "name": "Remote Device Management Services",
+   "tactics": [
+    "discovery",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1430"
+  },
+  "T1430.002": {
+   "name": "Impersonate SS7 Nodes",
+   "tactics": [
+    "discovery",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1430"
+  },
+  "T1431": {
+   "name": "App Delivered via Web Download",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1432": {
+   "name": "Access Contact List",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1433": {
+   "name": "Access Call Log",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1434": {
+   "name": "App Delivered via Email Attachment",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1435": {
+   "name": "Access Calendar Entries",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1436": {
+   "name": "Commonly Used Port",
+   "tactics": [
+    "command-and-control",
+    "exfiltration"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1437": {
+   "name": "Application Layer Protocol",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1437.001": {
+   "name": "Web Protocols",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1437"
+  },
+  "T1438": {
+   "name": "Exfiltration Over Other Network Medium",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1439": {
+   "name": "Eavesdrop on Insecure Network Communication",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1440": {
+   "name": "Detect App Analysis Environment",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1441": {
+   "name": "Stolen Developer Credentials or Signing Keys",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1442": {
+   "name": "Fake Developer Accounts",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1443": {
+   "name": "Remotely Install Application",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1444": {
+   "name": "Masquerade as Legitimate Application",
+   "tactics": [
+    "initial-access",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1445": {
+   "name": "Abuse of iOS Enterprise App Signing Key",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1446": {
+   "name": "Device Lockout",
+   "tactics": [
+    "defense-evasion",
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1447": {
+   "name": "Delete Device Data",
+   "tactics": [
+    "defense-evasion",
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1448": {
+   "name": "Carrier Billing Fraud",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1449": {
+   "name": "Exploit SS7 to Redirect Phone Calls/SMS",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1450": {
+   "name": "Exploit SS7 to Track Device Location",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1451": {
+   "name": "SIM Card Swap",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1452": {
+   "name": "Manipulate App Store Rankings or Ratings",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1453": {
+   "name": "Abuse Accessibility Features",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1454": {
+   "name": "Malicious SMS Message",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1455": {
+   "name": "Exploit Baseband Vulnerability",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1456": {
+   "name": "Drive-By Compromise",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1457": {
+   "name": "Malicious Media Content",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1458": {
+   "name": "Replication Through Removable Media",
+   "tactics": [
+    "initial-access",
+    "lateral-movement"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1459": {
+   "name": "Device Unlock Code Guessing or Brute Force",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1460": {
+   "name": "Biometric Spoofing",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1461": {
+   "name": "Lockscreen Bypass",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1462": {
+   "name": "Malicious Software Development Tools",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1463": {
+   "name": "Manipulate Device Communication",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1464": {
+   "name": "Network Denial of Service",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1465": {
+   "name": "Rogue Wi-Fi Access Points",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1466": {
+   "name": "Downgrade to Insecure Protocols",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1467": {
+   "name": "Rogue Cellular Base Station",
+   "tactics": [
+    "network-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1468": {
+   "name": "Remotely Track Device Without Authorization",
+   "tactics": [
+    "remote-service-effects"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1469": {
+   "name": "Remotely Wipe Data Without Authorization",
+   "tactics": [
+    "remote-service-effects"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1470": {
+   "name": "Obtain Device Cloud Backups",
+   "tactics": [
+    "remote-service-effects"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1471": {
+   "name": "Data Encrypted for Impact",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1472": {
+   "name": "Generate Fraudulent Advertising Revenue",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1473": {
+   "name": "Malicious or Vulnerable Built-in Device Functionality",
+   "tactics": [],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1474": {
+   "name": "Supply Chain Compromise",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1474.001": {
+   "name": "Compromise Software Dependencies and Development Tools",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1474"
+  },
+  "T1474.002": {
+   "name": "Compromise Hardware Supply Chain",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1474"
+  },
+  "T1474.003": {
+   "name": "Compromise Software Supply Chain",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1474"
+  },
+  "T1475": {
+   "name": "Deliver Malicious App via Authorized App Store",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1476": {
+   "name": "Deliver Malicious App via Other Means",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1477": {
+   "name": "Exploit via Radio Interfaces",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": true
+  },
+  "T1478": {
+   "name": "Install Insecure or Malicious Configuration",
+   "tactics": [
+    "initial-access",
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1481": {
+   "name": "Web Service",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1481.001": {
+   "name": "Dead Drop Resolver",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1481"
+  },
+  "T1481.002": {
+   "name": "Bidirectional Communication",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1481"
+  },
+  "T1481.003": {
+   "name": "One-Way Communication",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1481"
+  },
+  "T1507": {
+   "name": "Network Information Discovery",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1508": {
+   "name": "Suppress Application Icon",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1509": {
+   "name": "Non-Standard Port",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1510": {
+   "name": "Clipboard Modification",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1512": {
+   "name": "Video Capture",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1513": {
+   "name": "Screen Capture",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1516": {
+   "name": "Input Injection",
+   "tactics": [
+    "defense-evasion",
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1517": {
+   "name": "Access Notifications",
+   "tactics": [
+    "credential-access",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1520": {
+   "name": "Domain Generation Algorithms",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1521": {
+   "name": "Encrypted Channel",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1521.001": {
+   "name": "Symmetric Cryptography",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1521"
+  },
+  "T1521.002": {
+   "name": "Asymmetric Cryptography",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1521"
+  },
+  "T1521.003": {
+   "name": "SSL Pinning",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1521"
+  },
+  "T1523": {
+   "name": "Evade Analysis Environment",
+   "tactics": [
+    "defense-evasion",
+    "discovery"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1532": {
+   "name": "Archive Collected Data",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1533": {
+   "name": "Data from Local System",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1540": {
+   "name": "Code Injection",
+   "tactics": [
+    "persistence",
+    "privilege-escalation",
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1541": {
+   "name": "Foreground Persistence",
+   "tactics": [
+    "persistence",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1544": {
+   "name": "Ingress Tool Transfer",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1575": {
+   "name": "Native API",
+   "tactics": [
+    "execution",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1576": {
+   "name": "Uninstall Malicious Application",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1577": {
+   "name": "Compromise Application Executable",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1579": {
+   "name": "Keychain",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1581": {
+   "name": "Geofencing",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1582": {
+   "name": "SMS Control",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1603": {
+   "name": "Scheduled Task/Job",
+   "tactics": [
+    "execution",
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1604": {
+   "name": "Proxy Through Victim",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1605": {
+   "name": "Command-Line Interface",
+   "tactics": [
+    "execution"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1616": {
+   "name": "Call Control",
+   "tactics": [
+    "collection",
+    "command-and-control",
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1617": {
+   "name": "Hooking",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1618": {
+   "name": "User Evasion",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": true,
+   "deprecated": false
+  },
+  "T1623": {
+   "name": "Command and Scripting Interpreter",
+   "tactics": [
+    "execution"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1623.001": {
+   "name": "Unix Shell",
+   "tactics": [
+    "execution"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1623"
+  },
+  "T1624": {
+   "name": "Event Triggered Execution",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1624.001": {
+   "name": "Broadcast Receivers",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1624"
+  },
+  "T1625": {
+   "name": "Hijack Execution Flow",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1625.001": {
+   "name": "System Runtime API Hijacking",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1625"
+  },
+  "T1626": {
+   "name": "Abuse Elevation Control Mechanism",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1626.001": {
+   "name": "Device Administrator Permissions",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1626"
+  },
+  "T1627": {
+   "name": "Execution Guardrails",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1627.001": {
+   "name": "Geofencing",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1627"
+  },
+  "T1628": {
+   "name": "Hide Artifacts",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1628.001": {
+   "name": "Suppress Application Icon",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1628"
+  },
+  "T1628.002": {
+   "name": "User Evasion",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1628"
+  },
+  "T1628.003": {
+   "name": "Conceal Multimedia Files",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1628"
+  },
+  "T1629": {
+   "name": "Impair Defenses",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1629.001": {
+   "name": "Prevent Application Removal",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1629"
+  },
+  "T1629.002": {
+   "name": "Device Lockout",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1629"
+  },
+  "T1629.003": {
+   "name": "Disable or Modify Tools",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1629"
+  },
+  "T1630": {
+   "name": "Indicator Removal on Host",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1630.001": {
+   "name": "Uninstall Malicious Application",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1630"
+  },
+  "T1630.002": {
+   "name": "File Deletion",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1630"
+  },
+  "T1630.003": {
+   "name": "Disguise Root/Jailbreak Indicators",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1630"
+  },
+  "T1631": {
+   "name": "Process Injection",
+   "tactics": [
+    "privilege-escalation",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1631.001": {
+   "name": "Ptrace System Calls",
+   "tactics": [
+    "privilege-escalation",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1631"
+  },
+  "T1632": {
+   "name": "Subvert Trust Controls",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1632.001": {
+   "name": "Code Signing Policy Modification",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1632"
+  },
+  "T1633": {
+   "name": "Virtualization/Sandbox Evasion",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1633.001": {
+   "name": "System Checks",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1633"
+  },
+  "T1634": {
+   "name": "Credentials from Password Store",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1634.001": {
+   "name": "Keychain",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1634"
+  },
+  "T1635": {
+   "name": "Steal Application Access Token",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1635.001": {
+   "name": "URI Hijacking",
+   "tactics": [
+    "credential-access"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1635"
+  },
+  "T1636": {
+   "name": "Protected User Data",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1636.001": {
+   "name": "Calendar Entries",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1636"
+  },
+  "T1636.002": {
+   "name": "Call Log",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1636"
+  },
+  "T1636.003": {
+   "name": "Contact List",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1636"
+  },
+  "T1636.004": {
+   "name": "SMS Messages",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1636"
+  },
+  "T1636.005": {
+   "name": "Accounts",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1636"
+  },
+  "T1637": {
+   "name": "Dynamic Resolution",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1637.001": {
+   "name": "Domain Generation Algorithms",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1637"
+  },
+  "T1638": {
+   "name": "Adversary-in-the-Middle",
+   "tactics": [
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1639": {
+   "name": "Exfiltration Over Alternative Protocol",
+   "tactics": [
+    "exfiltration"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1639.001": {
+   "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+   "tactics": [
+    "exfiltration"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1639"
+  },
+  "T1640": {
+   "name": "Account Access Removal",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1641": {
+   "name": "Data Manipulation",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1641.001": {
+   "name": "Transmitted Data Manipulation",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1641"
+  },
+  "T1642": {
+   "name": "Endpoint Denial of Service",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1643": {
+   "name": "Generate Traffic from Victim",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1644": {
+   "name": "Out of Band Data",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1645": {
+   "name": "Compromise Client Software Binary",
+   "tactics": [
+    "persistence"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1646": {
+   "name": "Exfiltration Over C2 Channel",
+   "tactics": [
+    "exfiltration"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1655": {
+   "name": "Masquerading",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1655.001": {
+   "name": "Match Legitimate Name or Location",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false,
+   "parent": "T1655"
+  },
+  "T1658": {
+   "name": "Exploitation for Client Execution",
+   "tactics": [
+    "execution"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1660": {
+   "name": "Phishing",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1661": {
+   "name": "Application Versioning",
+   "tactics": [
+    "initial-access",
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1662": {
+   "name": "Data Destruction",
+   "tactics": [
+    "impact"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1663": {
+   "name": "Remote Access Software",
+   "tactics": [
+    "command-and-control"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1664": {
+   "name": "Exploitation for Initial Access",
+   "tactics": [
+    "initial-access"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1670": {
+   "name": "Virtualization Solution",
+   "tactics": [
+    "defense-evasion"
+   ],
+   "revoked": false,
+   "deprecated": false
+  },
+  "T1676": {
+   "name": "Linked Devices",
+   "tactics": [
+    "persistence",
+    "collection"
+   ],
+   "revoked": false,
+   "deprecated": false
+  }
+ }
+}

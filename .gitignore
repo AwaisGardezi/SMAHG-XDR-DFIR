@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.pytest_cache/
+backend/tests/__pycache__/
+
+# Node
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Runtime data (samples, evidence, sqlite, rules cache).
+#
+# Anchored with a leading slash on purpose. Unanchored, `data/` matches *any*
+# directory called `data` at any depth — which silently excluded
+# `backend/app/data/`, the vendored ATT&CK and ECS reference indexes the
+# Navigator and Elastic exporters validate against. On a fresh clone those files
+# are simply absent, and both loaders degrade to "unknown" rather than failing,
+# so the loss is invisible. Only the repo-root runtime directory is ignored.
+/storage/
+/data/
+*.db
+
+# Downloaded community YARA corpus — refetched by scripts/update_yara_rules.py.
+# ~1200 files / 11 MB of third-party rules; the manifest inside each source
+# directory records what was fetched and when.
+rules/yara/community/
+
+# Secrets / env
+.env
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+NUL
+$null
+
+# Local logs & run artifacts (never publish)
+*.log
+.run/
+
+# Generated submission archive (scripts/package_submission.py)
+/submission/
+
+# Generated research output
+/output/
+z_*.txt
+z_*.err
+tools/z_*
+
+# Third-party binaries (capa, floss, Sysmon, 7z, WinRAR) — ~150 MB, refetched
+# from upstream; see SANDBOX_HOST_REQUIREMENTS.md / scripts for install steps.
+tools/*.exe
+tools/*.zip
+tools/*.dll
+tools/7z/
+tools/winrar/
+tools/_downloads/
+
+# Debug / temp scripts — anchored to the repository root on purpose.
+#
+# Unanchored, `_*.*` also matches `__init__.py`: underscore, any characters,
+# a dot, anything. Every package initializer in the tree was therefore ignored,
+# and the published repository contained none of them. Python still imports a
+# directory without one as a namespace package, so most of the app looked fine
+# until `from app.services.sandbox import status` failed on a clean clone — the
+# module resolved as an empty namespace. Keep these anchored.
+/_debug_archive/
+/_*.*
+# Local documentation build/capture helpers (not part of the published tree).
+# Scoped to docs/ so they can never match a package initializer.
+docs/**/_*.py
+docs/figures/_*.*
+scripts/_*.py
+docs/screenshots/_archive/
+infrastructure/_downloads/
+
+# Probe directories at the root (e.g. _pkgprobe/, extracted upstream packages).
+# The `_*.*` rule above only matches names containing a dot, so a directory
+# needs its own rule — also anchored, for the same reason.
+/_*/

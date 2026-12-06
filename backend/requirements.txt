@@ -1,0 +1,73 @@
+fastapi>=0.115
+uvicorn>=0.32
+sqlalchemy>=2.0
+pydantic>=2.9
+pydantic-settings>=2.6
+PyJWT>=2.10
+cryptography>=44
+python-multipart>=0.0.12
+pefile>=2023.2.7
+requests>=2.32
+feedparser>=6.0
+# Archive unpacking for sandbox detonation. pyzipper is REQUIRED to open the
+# AES-encrypted ZIPs that MalwareBazaar / VirusTotal / Any.run distribute
+# (stdlib zipfile cannot read them and silently yields zero samples).
+pyzipper>=0.3.6
+py7zr>=0.21
+pytest>=8.3
+httpx>=0.28
+# STIX 2.1 export is validated against the real parser before anything is
+# emitted (services/stix_export.py). Without it the export still runs, but it
+# cannot prove its own output is valid STIX — and reports that it could not.
+stix2>=3.0
+# ATT&CK Navigator layer export uses MITRE's own parser for the type/structure
+# half of its validation (services/navigator_export.py). It is a *type* checker
+# only — it accepts display-name tactics and non-existent technique IDs — so the
+# semantic half is checked against the ATT&CK release instead. Without it the
+# export still runs and says the parser was unavailable.
+mitreattack-python>=3.0
+# MISP event export validates against the schema pymisp ships
+# (services/misp_export.py). pymisp never invokes that schema itself — its
+# `strict_validation` flag assigns a private attribute nothing ever reads — so
+# the shape gate only exists if we run it. Without pymisp the export still runs
+# and reports both gates as unavailable.
+pymisp>=2.5
+jsonschema>=4.0
+# YAML is a hard dependency: the Sigma loader and the built-in detection
+# catalogue (services/sigma_rules.py, services/detections.py) parse YAML at
+# import time, so the app cannot start without it. It was previously satisfied
+# by whatever happened to be installed in a developer venv, and a clean install
+# failed with `ModuleNotFoundError: No module named 'yaml'`.
+PyYAML>=6.0
+# CEF/syslog export (services/cef_export.py). Used as a FIELD DICTIONARY ONLY —
+# 121 entries giving the name, data type and length of each extension key.
+# cefevent cannot validate our output: it is a writer with no reader, and it
+# escapes only backslash and pipe in the header, so a newline in the event name
+# is emitted raw and splits the record across two lines. The grammar gate is
+# implemented in cef_export instead. Without cefevent the export still runs, but
+# field names and lengths go unchecked and the report says so.
+cefevent>=0.5.6
+# Enterprise SaaS dependencies
+redis>=5.0
+celery>=5.4
+boto3>=1.35
+stripe>=10.0
+pyotp>=2.9
+prometheus-client>=0.21
+python-json-logger>=3.2
+alembic>=1.14
+
+# --- Sentinel ML (local, optional, CPU-only) ---------------------------------
+# EMBER v2 feature extraction needs LIEF; inference needs NumPy + LightGBM.
+# Nothing here calls a hosted model or a GPU. The analyzer records ML_DETECTION
+# as SKIPPED when these are absent or no model is installed, so the platform
+# still runs on a minimal host.
+numpy>=1.26
+lightgbm>=4.5
+lief>=0.14
+# Training only (scripts/train_sentinel.py). Not imported at runtime; keeping it
+# out of the inference path is deliberate — the feature hasher is vendored and
+# validated against scikit-learn instead of depending on it.
+scikit-learn>=1.5
+# --- Reporting (PDF export on /api/v1/exhibition and case reports) -----------
+reportlab>=4.0

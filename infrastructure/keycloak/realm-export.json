@@ -1,0 +1,79 @@
+{
+  "realm": "smahg",
+  "enabled": true,
+  "displayName": "SMAHG XDR-DFIR",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": true,
+  "roles": {
+    "realm": [
+      { "name": "SUPER_ADMIN" },
+      { "name": "SOC_MANAGER" },
+      { "name": "MALWARE_ANALYST" },
+      { "name": "DFIR_ANALYST" },
+      { "name": "THREAT_INTEL_ANALYST" },
+      { "name": "VIEWER" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "smahg",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "protocol": "openid-connect",
+      "defaultClientScopes": ["openid", "profile", "email", "roles", "web-origins"],
+      "optionalClientScopes": ["offline_access"],
+      "redirectUris": [
+        "http://localhost:8000/api/v1/auth/oauth/keycloak/callback",
+        "http://127.0.0.1:8000/api/v1/auth/oauth/keycloak/callback",
+        "http://localhost:5173/*",
+        "http://127.0.0.1:5173/*"
+      ],
+      "webOrigins": ["*"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "soc-analyst",
+      "enabled": true,
+      "email": "soc-analyst@smahg.local",
+      "firstName": "SOC",
+      "lastName": "Analyst",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "SocAnalyst123!", "temporary": false }
+      ],
+      "realmRoles": ["SOC_MANAGER"]
+    },
+    {
+      "username": "forensic-analyst",
+      "enabled": true,
+      "email": "forensic-analyst@smahg.local",
+      "firstName": "DFIR",
+      "lastName": "Analyst",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "Forensic123!", "temporary": false }
+      ],
+      "realmRoles": ["DFIR_ANALYST"]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@smahg.local",
+      "firstName": "Read",
+      "lastName": "Only",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "Viewer123!", "temporary": false }
+      ],
+      "realmRoles": ["VIEWER"]
+    }
+  ]
+}

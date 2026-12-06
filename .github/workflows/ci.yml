@@ -1,0 +1,86 @@
+name: Backend CI
+
+# Reproduces the clean-clone check on every push. Two defects already shipped
+# past local testing: an ignore rule removed every `__init__.py` from the
+# published tree, and PyYAML was only present in a developer virtualenv. Both
+# are invisible from a working tree and fatal in a clone, so CI installs from
+# `requirements.txt` alone and imports the app before running any tests.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clean-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install exactly what a reviewer installs
+        run: pip install -r backend/requirements.txt
+
+      - name: Every package initializer is committed
+        run: |
+          missing=$(git ls-files | grep -c '__init__\.py$' || true)
+          on_disk=$(find backend -name '__init__.py' -not -path '*/.venv/*' | wc -l)
+          echo "tracked=$missing on_disk=$on_disk"
+          test "$missing" -eq "$on_disk"
+
+      - name: Import the application
+        env:
+          BOOTSTRAP_ADMIN_USERNAME: admin
+          BOOTSTRAP_ADMIN_PASSWORD: ci-only-password
+          JWT_SECRET: ci-only-secret-not-for-deployment-0123456789
+          SANDBOX_ENABLED: "false"
+        run: python -c "import app.main; print('imported', len(app.main.app.routes), 'routes')"
+        working-directory: backend
+
+      - name: Boot, authenticate and serve
+        env:
+          BOOTSTRAP_ADMIN_USERNAME: admin
+          BOOTSTRAP_ADMIN_PASSWORD: ci-only-password
+          JWT_SECRET: ci-only-secret-not-for-deployment-0123456789
+          SANDBOX_ENABLED: "false"
+        working-directory: backend
+        run: |
+          python -m uvicorn app.main:app --port 8011 > /tmp/boot.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf -m 3 http://127.0.0.1:8011/health && break
+            sleep 3
+          done
+          curl -sf http://127.0.0.1:8011/health
+          TOKEN=$(curl -sf -X POST http://127.0.0.1:8011/api/v1/auth/login \
+            -d 'username=admin&password=ci-only-password' | python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+          test -n "$TOKEN"
+          for path in /api/v1/dashboard /api/v1/autopsy/formats /api/v1/arena/mutators; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:8011$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+
+      - name: Pipeline and evidence tests
+        env:
+          BOOTSTRAP_ADMIN_USERNAME: admin
+          BOOTSTRAP_ADMIN_PASSWORD: ci-only-password
+          JWT_SECRET: ci-only-secret-not-for-deployment-0123456789
+          SANDBOX_ENABLED: "false"
+        run: >
+          python -m pytest -q
+          tests/test_api.py tests/test_autopsy.py tests/test_veritas.py tests/test_arena.py
+        working-directory: backend

@@ -1,0 +1,91 @@
+title: Registry Run Key Persistence
+status: test
+description: >-
+  A write to a CurrentVersion\Run key. This is the most common single-line
+  persistence mechanism on Windows and is rarely written by anything other than
+  an installer or malware.
+logsource:
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+      - '\CurrentVersion\Policies\Explorer\Run\'
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1547.001
+
+---
+
+title: Scheduled Task Created via schtasks
+status: test
+description: >-
+  schtasks creating a task from the command line. Legitimate management tooling
+  does this too, so the finding is reported rather than asserted.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains:
+      - '/create'
+      - '-create'
+  condition: selection_image and selection_create
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
+
+---
+
+title: Windows Service Installed via sc.exe
+status: test
+description: >-
+  sc.exe creating a service. A very common way to get code running at boot with
+  SYSTEM privileges, and a frequent step after dropping a payload.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\sc.exe'
+  selection_create:
+    CommandLine|contains:
+      - ' create '
+      - 'config'
+  filter_benign:
+    CommandLine|contains:
+      - 'query'
+      - 'delete'
+  condition: selection_image and selection_create and not filter_benign
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1543.003
+
+---
+
+title: WMI Event Subscription Persistence
+status: test
+description: >-
+  An event filter/consumer pair registered in WMI. This is fileless persistence
+  that survives reboot and is invisible to Run-key and service-based monitoring.
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+      - '\wmic.exe'
+      - '\powershell.exe'
+  selection_wmi:
+    CommandLine|contains|all:
+      - ' __EventFilter'
+      - 'CommandLineEventConsumer'
+  condition: selection_image and selection_wmi
+level: high
+tags:
+  - attack.persistence
+  - attack.t1546.003
